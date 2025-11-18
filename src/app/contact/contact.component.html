@@ -1,0 +1,47 @@
+<div class="container">
+    <h1 class="fw-light text-center text-lg-start mt-5 mb-0">Contact Us</h1>
+  
+    <hr class="mt-2 mb-2">
+
+    <div class="row">
+      <div class="col-lg-6">
+        <h2 class="mb-1">Let's talk</h2>
+        <p>Address: Meethapur, Badarpur new Delhi - 110044</p>
+        <p> <b>Phone:</b>  +91 9990111367 <b>Email:</b>  info at mysite.com</p>
+        <!-- <p>Email: info at mysite.com</p> -->
+        <form [formGroup]="contactForm" (ngSubmit)="submitContactForm()">
+          <div class="mb-3">
+            <label for="fullname" class="form-label">Full Name</label>
+            <input type="text" formControlName="fullname" name="fullname" class="form-control" id="fullname" placeholder="name....">
+            
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" formControlName="email" name="email" class="form-control" id="email" placeholder="name@example.com">
+          </div>
+          <div class="mb-3">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" class="form-control" name="subject" id="subject" formControlName="subject" placeholder="Subject">
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" formControlName="message" name="message" id="message" rows="3" placeholder="Your message..."></textarea>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" formControlName="IsSubscribed" name="IsSubscribed" id="IsSubscribed">
+            <label class="form-check-label" for="IsSubscribed">
+              Yes, subscribe me to your newsletter.
+            </label>
+          </div>
+          <button type="submit" [disabled]="contactForm.invalid" class="btn text-white" style="background-color: #8b7d6b;">Send</button>
+        </form>
+      </div>
+      <div class="col-lg-6 mt-2">
+        <img src="assets/images/about.JPG" alt="My Image" class="img-fluid rounded" width="600">
+      </div>
+    </div>
+  </div>
+
+  <h1>
+    {{testFormData | json }}
+  </h1>

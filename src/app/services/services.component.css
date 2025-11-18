@@ -1,0 +1,32 @@
+.pricing-packages {
+    text-align: left;
+    margin-top: 50px;
+  }
+   .pricing-packages img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  } 
+  
+  .pricing-details {
+    text-align: left;
+    margin-top: 20px;
+  }
+  .pricing-details h2 {
+    font-size: 2rem;
+  }
+  .pricing-details ul {
+    list-style: none;
+    padding: 0;
+  }
+  .pricing-details ul li {
+    margin-bottom: 10px;
+  }
+  .btn-book {
+    background-color: #8b7d6b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+  }

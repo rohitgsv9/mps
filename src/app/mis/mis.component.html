@@ -1,0 +1,50 @@
+<div class="container">
+    <div class="row">
+        
+    <div class="col p-3">
+        <hr> 
+        <h3>Reactive form</h3>
+        
+        <form [formGroup]="userForm" (ngSubmit)="submitData()">
+            <input class="form-control" placeholder="enter the name" name="name" type="text" formControlName="name"> <br>
+            <input class="form-control" placeholder="enter the email" name="email" type="email" formControlName="email"> <br>
+            <input class="form-control" placeholder="enter the password" type="password" name="password" formControlName="password"> <br>
+
+            <button type="submit" class=" btn btn-primary" [disabled]="userForm.invalid">Submit</button>
+        </form>
+
+        <p>
+            {{userData | json}}
+        </p>
+        <hr>
+    </div>
+
+    <div class="col p-3">
+        <hr> 
+        <h3>custom pipe</h3>
+
+        <p>
+            {{title | custom}}
+        </p>
+        <hr>
+    </div>
+
+    <div class="col p-3">
+        <hr> 
+        <h3>custom directive</h3>
+        <p appHighLight="red">this is the example of custom directive</p>
+        <p appHighLight>this is the example of custom directive</p>
+        
+        <hr>
+    </div>
+    
+</div>
+<form [formGroup]="rForm" (ngSubmit)="sendFromData()">
+    <input type="text" class="form-control" formControlName="userName"> <br>
+    <input type="password" class="form-control" formControlName="password"> <br>
+
+    <button type="submit" class="btn btn-dark" [disabled]="rForm.invalid"> submit </button>
+
+</form>
+</div>
+
