@@ -1,0 +1,65 @@
+
+<aside class="admin-sidebar">
+<br><br>
+  <!-- Logo / Brand -->
+  <div class="sidebar-header">
+
+    <div class="brand-icon">
+      <i class="bi bi-camera"></i>
+    </div>
+
+    <div>
+      <h5>Mahima</h5>
+      <small>Photography</small>
+    </div>
+
+  </div>
+
+
+  <!-- Menu -->
+  <nav class="sidebar-menu">
+
+    <p class="menu-title">
+      MAIN MENU
+    </p>
+
+    @for (item of menuItems; track item.route) {
+
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="sidebar-link">
+
+        <i class="bi" [class]="item.icon"></i>
+
+        <span>
+          {{ item.label }}
+        </span>
+
+      </a>
+
+    }
+
+  </nav>
+
+
+  <!-- Bottom -->
+  <div class="sidebar-footer">
+
+    <button
+      type="button"
+      class="sidebar-link logout-btn"
+      (click)="logout()">
+
+      <i class="bi bi-box-arrow-right"></i>
+
+      <span>
+        Logout
+      </span>
+
+    </button>
+
+  </div>
+
+</aside>

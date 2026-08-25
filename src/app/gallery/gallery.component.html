@@ -1,113 +1,515 @@
-<!-- <div class="container">
-    <h2 class="mb-4 text-center">Our Wedding Gallery</h2>
-    <div class="row gallery">
+<!-- =====================================================
+     GALLERY HERO
+===================================================== -->
 
-      <div class="gallery">
-        @for (image of images; track $index) {
-          <div class="col-2">
-            <img src="{{image.download_url}}" alt="Image 1" class="img-fluid rounded"></div>
-        }
-      
-    </div>
-    </div>
-</div> -->
-  
-<!-- Gallery -->
-<!-- <div class="row">
-    <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
-      <img
-        src="https://mdbcdn.b-cdn.net/img/Photos/Horizontal/Nature/4-col/img%20(73).webp"
-        class="w-100 shadow-1-strong rounded mb-4"
-        alt="Boat on Calm Water"
-      />
-  
-      <img
-        src="https://mdbcdn.b-cdn.net/img/Photos/Vertical/mountain1.webp"
-        class="w-100 shadow-1-strong rounded mb-4"
-        alt="Wintry Mountain Landscape"
-      />
-    </div>
-  
-    <div class="col-lg-4 mb-4 mb-lg-0">
-      <img
-        src="https://mdbcdn.b-cdn.net/img/Photos/Vertical/mountain2.webp"
-        class="w-100 shadow-1-strong rounded mb-4"
-        alt="Mountains in the Clouds"
-      />
-  
-      <img
-        src="https://mdbcdn.b-cdn.net/img/Photos/Horizontal/Nature/4-col/img%20(73).webp"
-        class="w-100 shadow-1-strong rounded mb-4"
-        alt="Boat on Calm Water"
-      />
-    </div>
-  
-    <div class="col-lg-4 mb-4 mb-lg-0">
-      <img
-        src="https://mdbcdn.b-cdn.net/img/Photos/Horizontal/Nature/4-col/img%20(18).webp"
-        class="w-100 shadow-1-strong rounded mb-4"
-        alt="Waves at Sea"
-      />
-  
-      <img
-        src="https://mdbcdn.b-cdn.net/img/Photos/Vertical/mountain3.webp"
-        class="w-100 shadow-1-strong rounded mb-4"
-        alt="Yosemite National Park"
-      />
-    </div>
-  </div> -->
-  <!-- Gallery -->
+<section class="gallery-hero">
 
+  <div class="gallery-hero-overlay"></div>
+
+  <div class="container gallery-hero-content">
+
+    <p class="hero-eyebrow">
+      OUR PORTFOLIO
+    </p>
+
+    <h1>
+      Stories told
+      <br>
+      through <em>light.</em>
+    </h1>
+
+    <p>
+      A collection of moments, emotions and memories
+      captured through our lens.
+    </p>
+
+    <a
+      href="#gallery"
+      class="hero-scroll">
+
+      Explore Gallery
+
+      <i class="bi bi-arrow-down"></i>
+
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     GALLERY
+===================================================== -->
+
+<section
+  class="gallery-section"
+  id="gallery">
 
   <div class="container">
 
-    <h1 class="fw-light text-center text-lg-start mt-5 mb-0"> Gallery</h1>
-  
-    <hr class="mt-2 mb-5">
-  
-    <div class="row text-center text-lg-start">
-  
-      <div class="col-lg-3 col-md-4 col-6">
-        <a href="#" class="d-block mb-4 h-100">
-          <img class="img-fluid img-thumbnail" src="assets/images/about.JPG" alt="">
-        </a>
+
+    <!-- ================================================
+         HEADER
+    ================================================= -->
+
+    <div class="gallery-heading">
+
+      <div>
+
+        <p class="section-eyebrow">
+          OUR WORK
+        </p>
+
+        <h2>
+          Moments that
+          <em>last forever.</em>
+        </h2>
+
       </div>
-      <div class="col-lg-3 col-md-4 col-6">
-        <a href="#" class="d-block mb-4 h-100">
-          <img class="img-fluid img-thumbnail" src="assets/images/about.JPG" alt="">
-        </a>
-      </div>
-      <div class="col-lg-3 col-md-4 col-6">
-        <a href="#" class="d-block mb-4 h-100">
-          <img class="img-fluid img-thumbnail" src="assets/images/about.JPG" alt="">
-        </a>
-      </div>
-      <div class="col-lg-3 col-md-4 col-6">
-        <a href="#" class="d-block mb-4 h-100">
-          <img class="img-fluid img-thumbnail" src="assets/images/about.JPG" alt="">
-        </a>
-      </div>
-      <div class="col-lg-3 col-md-4 col-6">
-        <a href="#" class="d-block mb-4 h-100">
-          <img class="img-fluid img-thumbnail" src="assets/images/about.JPG" alt="">
-        </a>
-      </div>
-      <div class="col-lg-3 col-md-4 col-6">
-        <a href="#" class="d-block mb-4 h-100">
-          <img class="img-fluid img-thumbnail" src="assets/images/about.JPG" alt="">
-        </a>
-      </div>
-      <div class="col-lg-3 col-md-4 col-6">
-        <a href="#" class="d-block mb-4 h-100">
-          <img class="img-fluid img-thumbnail" src="assets/images/about.JPG" alt="">
-        </a>
-      </div>
-      <div class="col-lg-3 col-md-4 col-6">
-        <a href="#" class="d-block mb-4 h-100">
-          <img class="img-fluid img-thumbnail" src="assets/images/about.JPG" alt="">
-        </a>
-      </div>
-     
+
+
+      <p class="gallery-intro">
+
+        Every photograph has a story behind it.
+        Here are some of the stories we've had the
+        privilege of capturing.
+
+      </p>
+
     </div>
-  
+
+
+    <!-- ================================================
+         CATEGORY FILTER
+    ================================================= -->
+
+    <div class="category-filter">
+
+      @for (
+        category of categories;
+        track category
+      ) {
+
+        <button
+          type="button"
+          [class.active]="selectedCategory === category"
+          (click)="selectCategory(category)">
+
+          {{ category }}
+
+        </button>
+
+      }
+
+    </div>
+
+
+    <!-- ================================================
+         LOADING
+    ================================================= -->
+
+    @if (isLoading) {
+
+      <div class="gallery-loading">
+
+        <div class="spinner-border" role="status">
+
+          <span class="visually-hidden">
+            Loading...
+          </span>
+
+        </div>
+
+        <p>
+          Loading gallery...
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- ================================================
+         ERROR
+    ================================================= -->
+
+    @if (!isLoading && errorMessage) {
+
+      <div class="gallery-error">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        <h3>
+          Unable to load gallery
+        </h3>
+
+        <p>
+          {{ errorMessage }}
+        </p>
+
+        <button
+          type="button"
+          (click)="loadGallery()">
+
+          Try Again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- ================================================
+         PHOTO GRID
+    ================================================= -->
+
+    @if (!isLoading && !errorMessage) {
+
+      <div class="gallery-grid">
+
+        @for (
+          image of filteredImages;
+          track image.id;
+          let i = $index
+        ) {
+
+          <div
+            class="gallery-item"
+            [class.tall]="i % 5 === 0"
+            [class.wide]="i % 7 === 0"
+            (click)="openImage(image)">
+
+
+            <!-- Image -->
+
+            <img
+              [src]="image.imageUrl"
+              [alt]="image.title"
+              loading="lazy">
+
+
+            <!-- Hover -->
+
+            <div class="image-overlay">
+
+              <div class="image-info">
+
+                <span>
+                  {{ image.category }}
+                </span>
+
+                <h3>
+                  {{ image.title }}
+                </h3>
+
+              </div>
+
+
+              <div class="view-icon">
+
+                <i class="bi bi-arrows-fullscreen"></i>
+
+              </div>
+
+            </div>
+
+
+            <!-- Featured -->
+
+            @if (image.featured) {
+
+              <div class="featured-label">
+
+                <i class="bi bi-star-fill"></i>
+
+                Featured
+
+              </div>
+
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+
+      <!-- ================================================
+           EMPTY
+      ================================================= -->
+
+      @if (filteredImages.length === 0) {
+
+        <div class="empty-gallery">
+
+          <i class="bi bi-images"></i>
+
+          <h3>
+            No photographs found
+          </h3>
+
+          <p>
+            Try selecting another category.
+          </p>
+
+        </div>
+
+      }
+
+
+      <!-- ================================================
+           PAGINATION
+      ================================================= -->
+
+      @if (totalPages > 1) {
+
+        <div class="gallery-pagination">
+
+          <!-- Previous -->
+
+          <button
+            type="button"
+            class="pagination-button"
+            (click)="previousPage()"
+            [disabled]="!hasPreviousPage || isLoading">
+
+            <i class="bi bi-chevron-left"></i>
+
+            Previous
+
+          </button>
+
+
+          <!-- Page Information -->
+
+          <div class="pagination-info">
+
+            <span>
+              Page {{ currentPage }} of {{ totalPages }}
+            </span>
+
+            <small>
+              {{ totalRecords }} photographs
+            </small>
+
+          </div>
+
+
+          <!-- Next -->
+
+          <button
+            type="button"
+            class="pagination-button"
+            (click)="nextPage()"
+            [disabled]="!hasNextPage || isLoading">
+
+            Next
+
+            <i class="bi bi-chevron-right"></i>
+
+          </button>
+
+        </div>
+
+      }
+
+    }
+
   </div>
+
+</section>
+
+
+<!-- =====================================================
+     INSTAGRAM STYLE CTA
+===================================================== -->
+
+<section class="gallery-follow">
+
+  <div class="container">
+
+    <div class="follow-content">
+
+      <div class="follow-icon">
+
+        <i class="bi bi-instagram"></i>
+
+      </div>
+
+      <p class="section-eyebrow">
+        FOLLOW OUR JOURNEY
+      </p>
+
+      <h2>
+        More stories.
+        <em>More moments.</em>
+      </h2>
+
+      <p>
+        Follow us on Instagram for behind-the-scenes
+        moments, recent weddings and our latest work.
+      </p>
+
+      <a
+        href="https://instagram.com/"
+        target="_blank"
+        rel="noopener"
+        class="instagram-btn">
+
+        <i class="bi bi-instagram"></i>
+
+        Follow on Instagram
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     BOOKING CTA
+===================================================== -->
+
+<section class="gallery-cta">
+
+  <div class="gallery-cta-overlay"></div>
+
+  <div class="container">
+
+    <div class="cta-content">
+
+      <p class="section-eyebrow">
+        YOUR STORY IS NEXT
+      </p>
+
+      <h2>
+        Let's create
+        <br>
+        something <em>beautiful.</em>
+      </h2>
+
+      <p>
+        Your most important moments deserve to be
+        remembered beautifully.
+      </p>
+
+      <a
+        routerLink="/contact"
+        class="cta-button">
+
+        Book Your Date
+
+        <i class="bi bi-arrow-right"></i>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     LIGHTBOX
+===================================================== -->
+
+@if (selectedImage) {
+
+  <div
+    class="lightbox"
+    tabindex="0"
+    (keydown)="handleKeyboard($event)"
+    (click)="closeImage()">
+
+
+    <!-- Close -->
+
+    <button
+      type="button"
+      class="lightbox-close"
+      (click)="closeImage(); $event.stopPropagation()">
+
+      <i class="bi bi-x-lg"></i>
+
+    </button>
+
+
+    <!-- Previous -->
+
+    <button
+      type="button"
+      class="lightbox-nav previous"
+      (click)="
+        previousImage();
+        $event.stopPropagation()
+      "
+      [disabled]="filteredImages.length <= 1">
+
+      <i class="bi bi-chevron-left"></i>
+
+    </button>
+
+
+    <!-- Image -->
+
+    <div
+      class="lightbox-content"
+      (click)="$event.stopPropagation()">
+
+      <img
+        [src]="selectedImage.imageUrl"
+        [alt]="selectedImage.title">
+
+
+      <div class="lightbox-caption">
+
+        <div>
+
+          <span>
+            {{ selectedImage.category }}
+          </span>
+
+          <h3>
+            {{ selectedImage.title }}
+          </h3>
+
+        </div>
+
+        <small>
+
+          {{ currentImageIndex + 1 }}
+          /
+          {{ filteredImages.length }}
+
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <!-- Next -->
+
+    <button
+      type="button"
+      class="lightbox-nav next"
+      (click)="
+        nextImage();
+        $event.stopPropagation()
+      "
+      [disabled]="filteredImages.length <= 1">
+
+      <i class="bi bi-chevron-right"></i>
+
+    </button>
+
+  </div>
+
+}

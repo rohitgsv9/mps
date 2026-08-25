@@ -1,0 +1,998 @@
+<div class="bookings-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header">
+
+    <div>
+
+      <p class="page-eyebrow">
+        MANAGEMENT
+      </p>
+
+      <h1>
+        Bookings
+      </h1>
+
+      <p class="page-description">
+        Manage your photography bookings and upcoming events.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="add-booking-btn">
+
+      <i class="bi bi-plus-lg"></i>
+
+      New Booking
+
+    </button>
+
+  </div>
+
+
+  <!-- ================= STATISTICS ================= -->
+
+  <div class="row g-4 mb-4">
+
+
+    <!-- Total -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="booking-stat-card">
+
+        <div class="stat-icon total">
+
+          <i class="bi bi-calendar-check"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Total Bookings
+          </span>
+
+          <h3>
+            {{ totalBookings }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Pending -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="booking-stat-card">
+
+        <div class="stat-icon pending">
+
+          <i class="bi bi-hourglass-split"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Pending
+          </span>
+
+          <h3>
+            {{ pendingBookings }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Confirmed -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="booking-stat-card">
+
+        <div class="stat-icon confirmed">
+
+          <i class="bi bi-check-circle"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Confirmed
+          </span>
+
+          <h3>
+            {{ confirmedBookings }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Completed -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="booking-stat-card">
+
+        <div class="stat-icon completed">
+
+          <i class="bi bi-trophy"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Completed
+          </span>
+
+          <h3>
+            {{ completedBookings }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= MAIN CARD ================= -->
+
+  <div class="booking-card">
+
+
+    <!-- ================= FILTERS ================= -->
+
+    <div class="booking-toolbar">
+
+
+      <div class="toolbar-title">
+
+        <h5>
+
+          All Bookings
+
+          <span>
+            {{ filteredBookings.length }} results
+          </span>
+
+        </h5>
+
+      </div>
+
+
+      <div class="filters">
+
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            placeholder="Search event or phone..."
+            [(ngModel)]="searchText">
+
+        </div>
+
+
+        <!-- Event -->
+
+        <select
+          class="filter-select"
+          [(ngModel)]="selectedEvent">
+
+          <option value="All">
+            All Events
+          </option>
+
+          <option value="Wedding">
+            Wedding
+          </option>
+
+          <option value="Birthday">
+            Birthday
+          </option>
+
+          <option value="Pre Wedding">
+            Pre Wedding
+          </option>
+
+          <option value="Engagement">
+            Engagement
+          </option>
+
+          <option value="Anniversary">
+            Anniversary
+          </option>
+
+          <option value="Other">
+            Other
+          </option>
+
+        </select>
+
+
+        <!-- Status -->
+
+        <select
+          class="filter-select"
+          [(ngModel)]="selectedStatus">
+
+          <option value="All">
+            All Status
+          </option>
+
+          <option value="Pending">
+            Pending
+          </option>
+
+          <option value="Confirmed">
+            Confirmed
+          </option>
+
+          <option value="Completed">
+            Completed
+          </option>
+
+          <option value="Cancelled">
+            Cancelled
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= LOADING ================= -->
+
+    @if (loading) {
+
+      <div class="loading-state">
+
+        <div class="spinner"></div>
+
+        <p>
+          Loading bookings...
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- ================= TABLE ================= -->
+
+    @if (!loading) {
+
+      <div class="table-responsive">
+
+        <table class="table bookings-table">
+
+
+          <!-- TABLE HEADER -->
+
+          <thead>
+
+            <tr>
+
+              <!-- Customer -->
+
+              <th>
+                Customer
+              </th>
+
+
+              <!-- Event -->
+
+              <th>
+                Event
+              </th>
+
+
+              <!-- Event Date -->
+
+              <th>
+                Event Date
+              </th>
+
+
+              <!-- Album -->
+
+              <th>
+                Album Images
+              </th>
+
+
+              <!-- Status -->
+
+              <th>
+                Status
+              </th>
+
+
+              <!-- Action -->
+
+              <th class="text-end">
+                Action
+              </th>
+
+            </tr>
+
+          </thead>
+
+
+          <!-- TABLE BODY -->
+
+          <tbody>
+
+
+            @for (
+              booking of filteredBookings;
+              track booking.id
+            ) {
+
+              <tr>
+
+
+                <!-- =================================
+                     CUSTOMER
+                ================================== -->
+
+                <td>
+
+                  <div class="customer-info">
+
+
+                    <!-- Hardcoded customer name -->
+
+                    <div class="customer-avatar">
+
+                      RK
+
+                    </div>
+
+
+                    <div>
+
+                      <strong>
+                        Rohit Kumar
+                      </strong>
+
+                      <!-- <small>
+
+                        <i class="bi bi-telephone"></i>
+
+                        {{ booking.phoneNumber }}
+
+                      </small> -->
+
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+                <!-- =================================
+                     EVENT
+                ================================== -->
+
+                <td>
+
+                  <div class="event-name">
+
+                    <i class="bi bi-camera"></i>
+
+                    <span>
+                      {{ booking.eventName }}
+                    </span>
+
+                  </div>
+
+                </td>
+
+
+                <!-- =================================
+                     EVENT DATE
+                ================================== -->
+
+                <td>
+
+                  <div class="event-date">
+
+                    <i class="bi bi-calendar3"></i>
+
+                    {{ formatDate(booking.eventDate) }}
+
+                  </div>
+
+                </td>
+
+
+                <!-- =================================
+                     ALBUM IMAGES
+                ================================== -->
+
+                <td>
+
+                  <span class="image-count">
+
+                    <i class="bi bi-images"></i>
+
+                    {{ booking.albumImages }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- =================================
+                     STATUS
+                ================================== -->
+
+                <td>
+
+                  <span
+                    class="status-badge"
+
+                    [class.pending]="
+                      booking.status === 'Pending'
+                    "
+
+                    [class.confirmed]="
+                      booking.status === 'Confirmed'
+                    "
+
+                    [class.completed]="
+                      booking.status === 'Completed'
+                    "
+
+                    [class.cancelled]="
+                      booking.status === 'Cancelled'
+                    "
+                  >
+
+                    <span class="status-dot"></span>
+
+                    {{ booking.status }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- =================================
+                     ACTIONS
+                ================================== -->
+
+                <td>
+
+                  <div class="action-buttons">
+
+
+                    <!-- VIEW -->
+
+                    <button
+                      type="button"
+                      class="action-btn view"
+                      title="View"
+                      (click)="viewBooking(booking)"
+                    >
+
+                      <i class="bi bi-eye"></i>
+
+                    </button>
+
+
+                    <!-- CONFIRM -->
+
+                    @if (
+                      booking.status === 'Pending'
+                    ) {
+
+                      <button
+                        type="button"
+                        class="action-btn confirm"
+                        title="Confirm"
+                        (click)="confirmBooking(booking)"
+                      >
+
+                        <i class="bi bi-check-lg"></i>
+
+                      </button>
+
+
+                      <!-- REJECT -->
+
+                      <button
+                        type="button"
+                        class="action-btn reject"
+                        title="Reject"
+                        (click)="rejectBooking(booking)"
+                      >
+
+                        <i class="bi bi-x-lg"></i>
+
+                      </button>
+
+                    }
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+
+            <!-- =================================
+                 EMPTY STATE
+            ================================== -->
+
+            @if (
+              filteredBookings.length === 0
+            ) {
+
+              <tr>
+
+                <td
+                  colspan="6"
+                  class="empty-state"
+                >
+
+                  <i class="bi bi-calendar-x"></i>
+
+                  <h5>
+                    No bookings found
+                  </h5>
+
+                  <p>
+                    Try changing your search or filters.
+                  </p>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+
+    <!-- ================= FOOTER ================= -->
+
+    @if (
+      !loading &&
+      totalRecords > 0
+    ) {
+
+      <div class="table-footer">
+
+
+        <!-- Results -->
+
+        <span>
+
+          Showing
+
+          <strong>
+            {{ filteredBookings.length }}
+          </strong>
+
+          bookings
+
+        </span>
+
+
+        <!-- Pagination -->
+
+        <div class="pagination">
+
+
+          <!-- Previous -->
+
+          <button
+            type="button"
+            [disabled]="!hasPreviousPage"
+            (click)="previousPage()"
+          >
+
+            <i class="bi bi-chevron-left"></i>
+
+          </button>
+
+
+          <!-- Current Page -->
+
+          <button
+            type="button"
+            class="active"
+          >
+
+            {{ page }}
+
+          </button>
+
+
+          <!-- Next -->
+
+          <button
+            type="button"
+            [disabled]="!hasNextPage"
+            (click)="nextPage()"
+          >
+
+            <i class="bi bi-chevron-right"></i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     BOOKING DETAILS MODAL
+===================================================== -->
+
+@if (selectedBooking) {
+
+
+  <!-- Backdrop -->
+
+  <div
+    class="modal-backdrop-custom"
+    (click)="closeDetails()">
+  </div>
+
+
+  <!-- Modal -->
+
+  <div class="booking-modal">
+
+
+    <!-- ================= MODAL HEADER ================= -->
+
+    <div class="modal-header-custom">
+
+      <div>
+
+        <p>
+          BOOKING DETAILS
+        </p>
+
+        <!-- Hardcoded customer name -->
+
+        <h4>
+          Rohit Kumar
+        </h4>
+
+      </div>
+
+
+      <!-- Close -->
+
+      <button
+        type="button"
+        class="modal-close"
+        (click)="closeDetails()"
+      >
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+
+    <!-- ================= MODAL BODY ================= -->
+
+    <div class="modal-body-custom">
+
+
+      <!-- =============================================
+           CUSTOMER
+      ============================================== -->
+
+      <div class="detail-section">
+
+        <h6>
+
+          <i class="bi bi-person"></i>
+
+          Customer Information
+
+        </h6>
+
+
+        <div class="detail-grid">
+
+
+          <!-- Hardcoded Name -->
+
+          <div>
+
+            <span>
+              Name
+            </span>
+
+            <strong>
+              Rohit Kumar
+            </strong>
+
+          </div>
+
+
+          <!-- Phone from API -->
+
+          <div>
+
+            <span>
+              Phone Number
+            </span>
+
+            <strong>
+
+              {{ selectedBooking.phoneNumber }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =============================================
+           EVENT
+      ============================================== -->
+
+      <div class="detail-section">
+
+        <h6>
+
+          <i class="bi bi-camera"></i>
+
+          Event Information
+
+        </h6>
+
+
+        <div class="detail-grid">
+
+
+          <!-- Event -->
+
+          <div>
+
+            <span>
+              Event
+            </span>
+
+            <strong>
+
+              {{ selectedBooking.eventName }}
+
+            </strong>
+
+          </div>
+
+
+          <!-- Event Date -->
+
+          <div>
+
+            <span>
+              Event Date
+            </span>
+
+            <strong>
+
+              {{ formatDate(selectedBooking.eventDate) }}
+
+            </strong>
+
+          </div>
+
+
+          <!-- Album Images -->
+
+          <div>
+
+            <span>
+              Album Images
+            </span>
+
+            <strong>
+
+              {{ selectedBooking.albumImages }}
+
+            </strong>
+
+          </div>
+
+
+          <!-- Status -->
+
+          <div>
+
+            <span>
+              Status
+            </span>
+
+
+            <span
+              class="status-badge"
+
+              [class.pending]="
+                selectedBooking.status === 'Pending'
+              "
+
+              [class.confirmed]="
+                selectedBooking.status === 'Confirmed'
+              "
+
+              [class.completed]="
+                selectedBooking.status === 'Completed'
+              "
+
+              [class.cancelled]="
+                selectedBooking.status === 'Cancelled'
+              "
+            >
+
+              <span class="status-dot"></span>
+
+              {{ selectedBooking.status }}
+
+            </span>
+
+          </div>
+
+
+          <!-- Booking Created -->
+
+          <div>
+
+            <span>
+              Booking Created
+            </span>
+
+            <strong>
+
+              {{
+                formatDate(
+                  selectedBooking.createdAt ||
+                  selectedBooking.eventDate
+                )
+              }}
+
+            </strong>
+
+          </div>
+
+
+          <!-- Booking ID -->
+
+          <div>
+
+            <span>
+              Booking ID
+            </span>
+
+            <strong>
+
+              #{{ selectedBooking.id }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= MODAL FOOTER ================= -->
+
+    <div class="modal-footer-custom">
+
+
+      @if (
+        selectedBooking.status === 'Pending'
+      ) {
+
+
+        <!-- Reject -->
+
+        <button
+          type="button"
+          class="btn-reject"
+          (click)="rejectBooking(selectedBooking)"
+        >
+
+          <i class="bi bi-x-lg"></i>
+
+          Reject
+
+        </button>
+
+
+        <!-- Confirm -->
+
+        <button
+          type="button"
+          class="btn-confirm"
+          (click)="confirmBooking(selectedBooking)"
+        >
+
+          <i class="bi bi-check-lg"></i>
+
+          Confirm Booking
+
+        </button>
+
+      }
+
+
+      <!-- Close -->
+
+      <button
+        type="button"
+        class="btn-close-modal"
+        (click)="closeDetails()"
+      >
+
+        Close
+
+      </button>
+
+    </div>
+
+  </div>
+
+}

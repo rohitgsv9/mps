@@ -1,9 +1,513 @@
-.about-section { 
-    padding: 50px 0;
- } 
-.about-section img {
-     max-width: 100%; height: auto; 
-    } 
-.about-section .content { 
-    padding: 20px; 
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+.intro-section,
+.stats-section,
+.services-section
+
+.intro-section h2,
+.services-section h2,
+.about-cta h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* =====================================================
+   COMMON SECTION
+===================================================== */
+
+.section-eyebrow {
+  color: #9b8876;
+
+  font-size: 10px;
+
+  letter-spacing: 2px;
+
+  font-weight: 700;
+
+  margin-bottom: 12px;
+}
+
+.section-content h2,
+.section-heading h2 {
+  color: #292624;
+
+  font-size: clamp(35px, 4vw, 52px);
+
+  line-height: 1.1;
+
+  font-weight: 400;
+
+  margin-bottom: 20px;
+}
+
+.section-content h2 em,
+.section-heading h2 em,
+.about-cta h2 em {
+  color: #9b8876;
+
+  font-style: italic;
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.intro-section {
+  padding: 65px 0;
+
+  background: #fff;
+}
+
+.intro-images {
+  position: relative;
+
+  min-height: 520px;
+}
+
+.main-image {
+  width: 76%;
+
+  height: 500px;
+
+  overflow: hidden;
+}
+
+.main-image img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.7s;
+}
+
+.intro-images:hover .main-image img {
+  transform: scale(1.03);
+}
+
+.small-image {
+  position: absolute;
+
+  right: 0;
+
+  bottom: 0;
+
+  width: 43%;
+
+  height: 270px;
+
+  border: 10px solid #fff;
+
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.small-image img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.experience-badge {
+  position: absolute;
+
+  top: 40px;
+
+  right: 35px;
+
+  width: 115px;
+
+  height: 115px;
+
+  border-radius: 50%;
+
+  background: #9b8876;
+
+  color: white;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  border: 6px solid white;
+}
+
+.experience-badge strong {
+  font-family: Georgia, serif;
+
+  font-size: 32px;
+
+  font-weight: 400;
+}
+
+.experience-badge span {
+  font-size: 9px;
+
+  line-height: 1.4;
+
+  letter-spacing: .5px;
+}
+
+.section-content p:not(.section-eyebrow) {
+  color: #777;
+
+  font-size: 14px;
+
+  line-height: 1.9;
+
+  margin-bottom: 15px;
+}
+
+.section-content .intro-text {
+  color: #555;
+
+  font-size: 15px;
+}
+
+.signature {
+  margin-top: 30px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #e7e2dd;
+}
+
+.signature span {
+  display: block;
+
+  font-family: "Brush Script MT", cursive;
+
+  font-size: 28px;
+
+  color: #695b4e;
+}
+
+.signature small {
+  display: block;
+
+  color: #999;
+
+  font-size: 10px;
+
+  margin-top: 3px;
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats-section {
+  background: #8b7d6b;
+
+  padding: 50px 0;
+}
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  text-align: center;
+}
+
+.stat-item {
+  color: white;
+
+  border-right: 1px solid rgba(255,255,255,.2);
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-item h3 {
+  font-family: Georgia, serif;
+
+  font-size: 40px;
+
+  font-weight: 400;
+
+  margin: 0 0 5px;
+}
+
+.stat-item span {
+  font-size: 10px;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  color: rgba(255,255,255,.75);
+}
+
+/* =====================================================
+   SERVICES
+===================================================== */
+
+.services-section {
+  padding: 110px 0;
+
+  background: white;
+}
+
+.section-heading.centered {
+  text-align: center;
+
+  max-width: 650px;
+
+  margin: 0 auto;
+}
+
+.section-heading > p:last-child {
+  color: #888;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+.service-card {
+  text-align: center;
+
+  padding: 40px 28px;
+
+  border: 1px solid #eee9e3;
+
+  background: #fff;
+
+  transition: .3s;
+
+  height: 100%;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.07);
+}
+
+.service-icon {
+  width: 62px;
+
+  height: 62px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+
+  background: #f3efeb;
+
+  color: #9b8876;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 22px;
+}
+
+.service-card h4 {
+  font-family: Georgia, serif;
+
+  color: #37312d;
+
+  font-size: 22px;
+
+  font-weight: 400;
+
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: #888;
+
+  font-size: 12px;
+
+  line-height: 1.8;
+
+  margin-bottom: 20px;
+}
+
+.service-card a {
+  color: #8b7d6b;
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 992px) {
+
+  .intro-section,
+  .philosophy-section,
+  .services-section,
+  .values-section {
+    padding: 80px 0;
+  }
+
+  .intro-images {
+    min-height: 470px;
+  }
+
+  .main-image {
+    height: 450px;
+  }
+
+  .philosophy-image {
+    height: 500px;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .intro-images {
+    min-height: 420px;
+  }
+
+  .main-image {
+    width: 80%;
+
+    height: 400px;
+  }
+
+  .small-image {
+    width: 45%;
+
+    height: 210px;
+  }
+
+  .experience-badge {
+    width: 95px;
+
+    height: 95px;
+
+    right: 20px;
+
+    top: 25px;
+  }
+
+  .experience-badge strong {
+    font-size: 25px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    row-gap: 30px;
+  }
+
+  .stat-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .philosophy-image {
+    height: 400px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 576px) {
+
+  .intro-section,
+  .services-section,
+  .values-section {
+    padding: 65px 0;
+  }
+
+  .intro-images {
+    min-height: 360px;
+  }
+
+  .main-image {
+    height: 340px;
+  }
+
+  .small-image {
+    height: 175px;
+  }
+
+  .experience-badge {
+    width: 80px;
+
+    height: 80px;
+
+    border-width: 4px;
+  }
+
+  .experience-badge strong {
+    font-size: 21px;
+  }
+
+  .experience-badge span {
+    font-size: 7px;
+  }
+
+  .section-content h2,
+  .section-heading h2 {
+    font-size: 36px;
+  }
+
+  .stats-section {
+    padding: 35px 0;
+  }
+
+  .stat-item h3 {
+    font-size: 30px;
+  }
+
+  .stat-item span {
+    font-size: 8px;
+  }
+
+  .philosophy-image {
+    height: 350px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 190px;
+
+    justify-content: center;
+  }
+
 }

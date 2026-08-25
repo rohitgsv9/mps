@@ -1,0 +1,21 @@
+@if (notification) {
+
+  <div
+    class="toast"
+    [class.success]="notification.type === 'success'"
+    [class.error]="notification.type === 'error'"
+    [class.warning]="notification.type === 'warning'"
+    [class.info]="notification.type === 'info'"
+  >
+
+    <span class="message">
+      {{ notification.message }}
+    </span>
+
+    <button type="button" (click)="close()">
+      ×
+    </button>
+
+  </div>
+
+}

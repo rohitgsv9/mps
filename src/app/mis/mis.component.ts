@@ -45,7 +45,9 @@ rForm = new FormGroup({
   password: new FormControl('',[Validators.required])
 })
   sendFromData(){
-
+    this.userService.postData(this.payload).subscribe(
+      data => this.responseData =data
+    )
   }
 
 }

@@ -1,0 +1,730 @@
+<div class="dashboard">
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <div class="dashboard-header">
+
+    <div>
+      <div class="welcome-text">
+        ADMIN DASHBOARD
+      </div>
+
+      <h1>
+        Welcome back 👋
+      </h1>
+
+      <p class="header-subtitle">
+        Here's what's happening with your photography business.
+      </p>
+    </div>
+
+
+    <div class="header-date">
+
+      <i class="bi bi-calendar3"></i>
+
+      <span>
+        {{ currentDate | date:'dd MMM yyyy' }}
+      </span>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       SUMMARY CARDS
+  ====================================================== -->
+
+  <div class="stats-grid">
+
+    <!-- Total Bookings -->
+
+    <div class="stat-card">
+
+      <div class="stat-content">
+
+        <p>
+          Total Bookings
+        </p>
+
+        <h2>
+          {{ summary?.totalBookings ?? 0 }}
+        </h2>
+
+        <span class="growth positive">
+          All bookings
+        </span>
+
+      </div>
+
+      <div class="stat-icon booking-icon">
+
+        <i class="bi bi-calendar-check"></i>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- Pending Bookings -->
+
+    <div class="stat-card">
+
+      <div class="stat-content">
+
+        <p>
+          Pending Bookings
+        </p>
+
+        <h2>
+          {{ summary?.pendingBookings ?? 0 }}
+        </h2>
+
+        <span class="growth warning">
+          Need attention
+        </span>
+
+      </div>
+
+      <div class="stat-icon pending-icon">
+
+        <i class="bi bi-hourglass-split"></i>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- Gallery Images -->
+
+    <div class="stat-card">
+
+      <div class="stat-content">
+
+        <p>
+          Gallery Images
+        </p>
+
+        <h2>
+          {{ summary?.galleryImages ?? 0 }}
+        </h2>
+
+        <span class="growth positive">
+          Published images
+        </span>
+
+      </div>
+
+      <div class="stat-icon gallery-icon">
+
+        <i class="bi bi-images"></i>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- New Enquiries -->
+
+    <div class="stat-card">
+
+      <div class="stat-content">
+
+        <p>
+          New Enquiries
+        </p>
+
+        <h2>
+          {{ summary?.newEnquiries ?? 0 }}
+        </h2>
+
+        <span class="growth positive">
+          Contact enquiries
+        </span>
+
+      </div>
+
+      <div class="stat-icon enquiry-icon">
+
+        <i class="bi bi-envelope"></i>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ====================================================== -->
+
+  <div class="dashboard-main-grid">
+
+
+    <!-- ===================================================
+         BOOKING OVERVIEW
+    ==================================================== -->
+
+    <div class="dashboard-card chart-card">
+
+      <div class="card-header-custom">
+
+        <div>
+
+          <h5>
+            Booking Overview
+          </h5>
+
+          <p>
+            Monthly booking statistics
+          </p>
+
+        </div>
+
+        <span class="chart-year">
+          {{ currentDate | date:'yyyy' }}
+        </span>
+
+      </div>
+
+
+      <div class="booking-chart">
+
+        <!-- Y Axis -->
+
+        <div class="chart-y-axis">
+
+          <span>5</span>
+          <span>4</span>
+          <span>3</span>
+          <span>2</span>
+          <span>1</span>
+          <span>0</span>
+
+        </div>
+
+
+        <!-- Chart -->
+
+        <div class="chart-area">
+
+          <!-- Grid -->
+
+          <div class="chart-grid">
+
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+          </div>
+
+
+          <!-- Bars -->
+
+          <div class="bars">
+
+            @for (
+              item of bookingOverview;
+              track item.month
+            ) {
+
+              <div class="bar-column">
+
+                <div
+                  class="bar"
+                  [class.current]="item.count > 0"
+                  [style.height.%]="getBarHeight(item.count)"
+                  [title]="item.count + ' bookings in ' + item.month"
+                >
+                </div>
+
+                <small>
+                  {{ item.month }}
+                </small>
+
+              </div>
+
+            }
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ===================================================
+         UPCOMING EVENTS
+    ==================================================== -->
+
+    <div class="dashboard-card">
+
+      <div class="card-header-custom">
+
+        <div>
+
+          <h5>
+            Upcoming Events
+          </h5>
+
+          <p>
+            Your next photography events
+          </p>
+
+        </div>
+
+        <a routerLink="/admin/bookings">
+          View all
+        </a>
+
+      </div>
+
+
+      <div class="event-list">
+
+        @if (upcomingEvents.length > 0) {
+
+          @for (
+            event of upcomingEvents;
+            track event.id
+          ) {
+
+            <div class="event-item">
+
+              <!-- Date -->
+
+              <div class="event-date">
+
+                <strong>
+                  {{ event.eventDate | date:'dd' }}
+                </strong>
+
+                <span>
+                  {{ event.eventDate | date:'MMM' }}
+                </span>
+
+              </div>
+
+
+              <!-- Event Info -->
+
+              <div class="event-info">
+
+                <h6>
+                  {{ event.eventName }}
+                </h6>
+
+                <p>
+                  {{ event.eventDate | date:'dd MMM yyyy, hh:mm a' }}
+                </p>
+
+                <p>
+                  <i class="bi bi-telephone"></i>
+                  {{ event.phoneNumber }}
+                </p>
+
+              </div>
+
+            </div>
+
+          }
+
+        } @else {
+
+          <div class="empty-event">
+
+            <i class="bi bi-calendar-x"></i>
+
+            <p>
+              No upcoming events
+            </p>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       RECENT BOOKINGS + QUICK ACTIONS
+  ====================================================== -->
+
+  <div class="bottom-grid">
+
+
+    <!-- ===================================================
+         RECENT BOOKINGS
+    ==================================================== -->
+
+    <div class="dashboard-card recent-bookings-card">
+
+      <div class="card-header-custom">
+
+        <div>
+
+          <h5>
+            Recent Bookings
+          </h5>
+
+          <p>
+            Latest booking requests
+          </p>
+
+        </div>
+
+        <a routerLink="/admin/bookings">
+          View all
+        </a>
+
+      </div>
+
+
+      <div class="table-wrapper">
+
+        <table class="booking-table">
+
+          <thead>
+
+            <tr>
+
+              <th>
+                Customer
+              </th>
+
+              <th>
+                Event
+              </th>
+
+              <th>
+                Date
+              </th>
+
+              <th>
+                Images
+              </th>
+
+              <th>
+                Status
+              </th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            @if (recentBookings.length > 0) {
+
+              @for (
+                booking of recentBookings;
+                track booking.id
+              ) {
+
+                <tr>
+
+                  <!-- Customer -->
+
+                  <td>
+
+                    <div class="customer">
+
+                      <div class="avatar">
+
+                        {{ getInitials(booking.phoneNumber) }}
+
+                      </div>
+
+                      <div>
+
+                        <strong>
+                          {{ booking.phoneNumber }}
+                        </strong>
+
+                        <small>
+                          Booking #{{ booking.id }}
+                        </small>
+
+                      </div>
+
+                    </div>
+
+                  </td>
+
+
+                  <!-- Event -->
+
+                  <td>
+
+                    <span class="event-name">
+                      {{ booking.eventName }}
+                    </span>
+
+                  </td>
+
+
+                  <!-- Date -->
+
+                  <td>
+
+                    {{ booking.eventDate | date:'dd MMM yyyy' }}
+
+                  </td>
+
+
+                  <!-- Images -->
+
+                  <td>
+
+                    <span class="image-count">
+
+                      <i class="bi bi-images"></i>
+
+                      {{ booking.albumImages }}
+
+                    </span>
+
+                  </td>
+
+
+                  <!-- Status -->
+
+                  <td>
+
+                    @if (booking.status) {
+
+                      <span
+                        class="status"
+                        [ngClass]="{
+                          'pending': booking.status === 'Pending',
+                          'confirmed': booking.status === 'Confirmed',
+                          'completed': booking.status === 'Completed',
+                          'cancelled': booking.status === 'Cancelled'
+                        }"
+                      >
+
+                        {{ booking.status }}
+
+                      </span>
+
+                    } @else {
+
+                      <span class="status empty-status">
+                        —
+                      </span>
+
+                    }
+
+                  </td>
+
+                </tr>
+
+              }
+
+            } @else {
+
+              <tr>
+
+                <td
+                  colspan="5"
+                  class="table-empty"
+                >
+
+                  <i class="bi bi-calendar-x"></i>
+
+                  <span>
+                    No recent bookings found
+                  </span>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ===================================================
+         QUICK ACTIONS
+    ==================================================== -->
+
+    <div class="dashboard-card">
+
+      <div class="card-header-custom">
+
+        <div>
+
+          <h5>
+            Quick Actions
+          </h5>
+
+          <p>
+            Manage your website
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="quick-actions">
+
+
+        <!-- Gallery -->
+
+        <a
+          routerLink="/admin/gallery"
+          class="quick-action"
+        >
+
+          <div class="quick-icon gallery">
+
+            <i class="bi bi-images"></i>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Manage Gallery
+            </strong>
+
+            <small>
+              Add or remove photos
+            </small>
+
+          </div>
+
+          <i class="bi bi-chevron-right arrow"></i>
+
+        </a>
+
+
+
+        <!-- Booking -->
+
+        <a
+          routerLink="/admin/bookings"
+          class="quick-action"
+        >
+
+          <div class="quick-icon booking">
+
+            <i class="bi bi-calendar-check"></i>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Manage Bookings
+            </strong>
+
+            <small>
+              View booking requests
+            </small>
+
+          </div>
+
+          <i class="bi bi-chevron-right arrow"></i>
+
+        </a>
+
+
+
+        <!-- Contact Queries -->
+
+        <a
+          routerLink="/admin/queries"
+          class="quick-action"
+        >
+
+          <div class="quick-icon enquiry">
+
+            <i class="bi bi-envelope"></i>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Contact Queries
+            </strong>
+
+            <small>
+              View customer enquiries
+            </small>
+
+          </div>
+
+          <i class="bi bi-chevron-right arrow"></i>
+
+        </a>
+
+
+
+        <!-- Add Gallery -->
+
+        <a
+          routerLink="/admin/gallery"
+          class="quick-action"
+        >
+
+          <div class="quick-icon service">
+
+            <i class="bi bi-plus-circle"></i>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Add New Image
+            </strong>
+
+            <small>
+              Upload gallery photos
+            </small>
+
+          </div>
+
+          <i class="bi bi-chevron-right arrow"></i>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -11,6 +11,13 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
 import { LoginComponent } from './login/login.component';
 import { AdminHomeComponent } from './admin/admin-home/admin-home.component';
 import { authGuard } from './auth.guard';
+import { DashboardComponent } from './admin/dashboard/dashboard.component';
+import { AdminBookingsComponent } from './admin/admin-bookings/admin-bookings.component';
+import { AdminGalleryComponent } from './admin/admin-gallery/admin-gallery.component';
+import { AdminServicesComponent } from './admin/admin-services/admin-services.component';
+import { AdminQueriesComponent } from './admin/admin-queries/admin-queries.component';
+import { AdminTestimonialsComponent } from './admin/admin-testimonials/admin-testimonials.component';
+import { AdminSettingsComponent } from './admin/admin-settings/admin-settings.component';
 
 export const routes: Routes = [
     {path:'', component:HomeComponent},
@@ -23,6 +30,65 @@ export const routes: Routes = [
     {path:'services', component:ServicesComponent},
     {path:'login', component:LoginComponent},
     {path:'mis', component:MisComponent},
-    {path:'admin/adminHome', component:AdminHomeComponent, canActivate:[authGuard]},
+    // {path:'admin/adminHome', component:AdminHomeComponent, canActivate:[authGuard]},
+
+        {
+  path: 'admin',
+  component: AdminHomeComponent,
+  canActivate: [authGuard],
+  children: [
+
+    {
+      path: '',
+      loadComponent: () =>
+        import('./admin/dashboard/dashboard.component')
+          .then(m => m.DashboardComponent)
+    },
+    {
+      path: 'bookings',
+      loadComponent: () =>
+        import('./admin/admin-bookings/admin-bookings.component')
+          .then(m => m.AdminBookingsComponent)
+    },
+
+    {
+      path: 'gallery',
+      loadComponent: () =>
+        import('./admin/admin-gallery/admin-gallery.component')
+          .then(m => m.AdminGalleryComponent)
+    },
+
+    {
+      path: 'services',
+      loadComponent: () =>
+        import('./admin/admin-services/admin-services.component')
+          .then(m => m.AdminServicesComponent)
+    },
+
+    {
+      path: 'queries',
+     loadComponent: () =>
+        import('./admin/admin-queries/admin-queries.component')
+          .then(m => m.AdminQueriesComponent)
+    },
+
+    {
+      path: 'testimonials',
+      loadComponent: () =>
+        import('./admin/admin-testimonials/admin-testimonials.component')
+          .then(m => m.AdminTestimonialsComponent)
+    },
+
+    {
+      path: 'settings',
+      loadComponent: () =>
+        import('./admin/admin-settings/admin-settings.component')
+          .then(m => m.AdminSettingsComponent)
+    }
+
+    
+
+  ],
+},
     {path:'**', component:PageNotFoundComponent}
 ];

@@ -1,0 +1,912 @@
+<div class="testimonials-page">
+
+  <!-- ============================================
+       HEADER
+  ============================================= -->
+
+  <div class="page-header">
+
+    <div>
+
+      <p class="page-eyebrow">
+        CUSTOMER FEEDBACK
+      </p>
+
+      <h1>
+        Testimonials
+      </h1>
+
+      <p class="page-description">
+        Manage customer reviews and showcase their experiences.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="add-testimonial-btn"
+      (click)="openAddTestimonial()">
+
+      <i class="bi bi-plus-lg"></i>
+
+      Add Testimonial
+
+    </button>
+
+  </div>
+
+
+  <!-- ============================================
+       STATISTICS
+  ============================================= -->
+
+  <div class="row g-4 mb-4">
+
+    <!-- Total -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="testimonial-stat">
+
+        <div class="stat-icon total">
+
+          <i class="bi bi-chat-quote"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Total Reviews
+          </span>
+
+          <h3>
+            {{ totalTestimonials }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Published -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="testimonial-stat">
+
+        <div class="stat-icon published">
+
+          <i class="bi bi-check-circle"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Published
+          </span>
+
+          <h3>
+            {{ publishedTestimonials }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Pending -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="testimonial-stat">
+
+        <div class="stat-icon pending">
+
+          <i class="bi bi-eye-slash"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Hidden
+          </span>
+
+          <h3>
+            {{ pendingTestimonials }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Featured -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="testimonial-stat">
+
+        <div class="stat-icon featured">
+
+          <i class="bi bi-star-fill"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Featured
+          </span>
+
+          <h3>
+            {{ featuredTestimonials }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       MAIN CARD
+  ============================================= -->
+
+  <div class="testimonials-card">
+
+
+    <!-- Toolbar -->
+
+    <div class="testimonials-toolbar">
+
+      <div class="toolbar-title">
+
+        <h5>
+          Customer Reviews
+        </h5>
+
+        <span>
+          {{ filteredTestimonials.length }}
+          reviews
+        </span>
+
+      </div>
+
+
+      <div class="filters">
+
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="Search reviews...">
+
+        </div>
+
+
+        <!-- Rating -->
+
+        <select
+          class="filter-select"
+          [(ngModel)]="selectedRating">
+
+          <option value="All">
+            All Ratings
+          </option>
+
+          <option value="5">
+            ★★★★★ 5 Stars
+          </option>
+
+          <option value="4">
+            ★★★★☆ 4 Stars
+          </option>
+
+          <option value="3">
+            ★★★☆☆ 3 Stars
+          </option>
+
+          <option value="2">
+            ★★☆☆☆ 2 Stars
+          </option>
+
+          <option value="1">
+            ★☆☆☆☆ 1 Star
+          </option>
+
+        </select>
+
+
+        <!-- Status -->
+
+        <select
+          class="filter-select"
+          [(ngModel)]="selectedStatus">
+
+          <option value="All">
+            All Status
+          </option>
+
+          <option value="Published">
+            Published
+          </option>
+
+          <option value="Hidden">
+            Hidden
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <!-- ============================================
+         TESTIMONIAL GRID
+    ============================================= -->
+
+    <div class="testimonial-grid">
+
+
+      @for (
+        testimonial of filteredTestimonials;
+        track testimonial.id
+      ) {
+
+
+        <div
+          class="testimonial-card"
+          [class.hidden-card]="!testimonial.published">
+
+
+          <!-- Top -->
+
+          <div class="testimonial-top">
+
+
+            <div class="customer-info">
+
+
+              <div class="customer-avatar">
+
+                @if (testimonial.imageUrl) {
+
+                  <img
+                    [src]="testimonial.imageUrl"
+                    [alt]="testimonial.customerName">
+
+                } @else {
+
+                  {{ getInitials(testimonial.customerName) }}
+
+                }
+
+              </div>
+
+
+              <div>
+
+                <h5>
+                  {{ testimonial.customerName }}
+                </h5>
+
+                <span>
+                  {{ testimonial.customerRole }}
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- Actions -->
+
+            <div class="testimonial-actions">
+
+
+              <button
+                type="button"
+                title="Edit"
+                (click)="editTestimonial(testimonial)">
+
+                <i class="bi bi-pencil"></i>
+
+              </button>
+
+
+              <button
+                type="button"
+                title="Delete"
+                class="delete-btn"
+                (click)="deleteTestimonial(testimonial)">
+
+                <i class="bi bi-trash"></i>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- Rating -->
+
+          <div class="rating">
+
+            @for (
+              star of getStars(testimonial.rating);
+              track $index
+            ) {
+
+              <i class="bi bi-star-fill"></i>
+
+            }
+
+            @for (
+              star of getEmptyStars(testimonial.rating);
+              track $index
+            ) {
+
+              <i class="bi bi-star"></i>
+
+            }
+
+            <span>
+              {{ testimonial.rating }}.0
+            </span>
+
+          </div>
+
+
+          <!-- Review -->
+
+          <div class="review-content">
+
+            <i class="bi bi-quote quote-icon"></i>
+
+            <p>
+              {{ testimonial.review }}
+            </p>
+
+          </div>
+
+
+          <!-- Event -->
+
+          <div class="event-info">
+
+            <div>
+
+              <i class="bi bi-camera"></i>
+
+              <span>
+                {{ testimonial.eventType }}
+              </span>
+
+            </div>
+
+
+            <div>
+
+              <i class="bi bi-calendar3"></i>
+
+              <span>
+                {{ formatDate(testimonial.eventDate) }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- Bottom -->
+
+          <div class="testimonial-footer">
+
+
+            <div class="badges">
+
+
+              @if (testimonial.featured) {
+
+                <span class="featured-badge">
+
+                  <i class="bi bi-star-fill"></i>
+
+                  Featured
+
+                </span>
+
+              }
+
+
+              <span
+                class="status-badge"
+                [class.published]="testimonial.published"
+                [class.hidden]="!testimonial.published">
+
+                <span class="status-dot"></span>
+
+                {{
+                  testimonial.published
+                    ? 'Published'
+                    : 'Hidden'
+                }}
+
+              </span>
+
+            </div>
+
+
+            <div class="footer-actions">
+
+
+              <button
+                type="button"
+                title="Featured"
+                class="icon-btn"
+                [class.featured-active]="testimonial.featured"
+                (click)="toggleFeatured(testimonial)">
+
+                <i class="bi bi-star-fill"></i>
+
+              </button>
+
+
+              <button
+                type="button"
+                title="Publish / Hide"
+                class="icon-btn"
+                [class.publish-active]="testimonial.published"
+                (click)="togglePublished(testimonial)">
+
+                <i
+                  class="bi"
+                  [class.bi-eye]="testimonial.published"
+                  [class.bi-eye-slash]="!testimonial.published">
+                </i>
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+
+      <!-- Empty -->
+
+      @if (filteredTestimonials.length === 0) {
+
+        <div class="empty-testimonials">
+
+          <i class="bi bi-chat-quote"></i>
+
+          <h5>
+            No testimonials found
+          </h5>
+
+          <p>
+            Try changing your search or filters.
+          </p>
+
+          <button
+            type="button"
+            (click)="openAddTestimonial()">
+
+            <i class="bi bi-plus-lg"></i>
+
+            Add Testimonial
+
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="testimonials-footer">
+
+      <span>
+
+        Showing
+
+        <strong>
+          {{ filteredTestimonials.length }}
+        </strong>
+
+        testimonials
+
+      </span>
+
+
+      <div class="pagination">
+
+        <button disabled>
+
+          <i class="bi bi-chevron-left"></i>
+
+        </button>
+
+        <button class="active">
+          1
+        </button>
+
+        <button>
+          2
+        </button>
+
+        <button>
+          3
+        </button>
+
+        <button>
+
+          <i class="bi bi-chevron-right"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     ADD / EDIT TESTIMONIAL MODAL
+===================================================== -->
+
+@if (showTestimonialModal) {
+
+  <div
+    class="modal-backdrop-custom"
+    (click)="closeTestimonialModal()">
+  </div>
+
+
+  <div class="testimonial-modal">
+
+
+    <!-- Header -->
+
+    <div class="modal-header-custom">
+
+      <div>
+
+        <p>
+          CUSTOMER FEEDBACK
+        </p>
+
+        <h4>
+          {{
+            isEditMode
+              ? 'Edit Testimonial'
+              : 'Add Testimonial'
+          }}
+        </h4>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="modal-close"
+        (click)="closeTestimonialModal()">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+
+    <!-- Body -->
+
+    <div class="modal-body-custom">
+
+
+      <!-- Customer Name -->
+
+      <div class="form-group">
+
+        <label>
+          Customer Name
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="newTestimonial.customerName"
+          placeholder="e.g. Rahul & Priya">
+
+      </div>
+
+
+      <!-- Customer Role -->
+
+      <div class="form-group">
+
+        <label>
+          Customer Role
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="newTestimonial.customerRole"
+          placeholder="e.g. Wedding Couple">
+
+      </div>
+
+
+      <!-- Event -->
+
+      <div class="row">
+
+        <div class="col-md-6">
+
+          <div class="form-group">
+
+            <label>
+              Event Type
+            </label>
+
+            <select
+              class="form-select"
+              [(ngModel)]="newTestimonial.eventType">
+
+              <option value="">
+                Select event
+              </option>
+
+              <option value="Wedding">
+                Wedding
+              </option>
+
+              <option value="Pre Wedding">
+                Pre Wedding
+              </option>
+
+              <option value="Birthday">
+                Birthday
+              </option>
+
+              <option value="Engagement">
+                Engagement
+              </option>
+
+              <option value="Anniversary">
+                Anniversary
+              </option>
+
+              <option value="Other">
+                Other
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <div class="form-group">
+
+            <label>
+              Event Date
+            </label>
+
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="newTestimonial.eventDate">
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Rating -->
+
+      <div class="form-group">
+
+        <label>
+          Rating
+        </label>
+
+
+        <div class="rating-selector">
+
+          @for (star of [1,2,3,4,5]; track star) {
+
+            <button
+              type="button"
+              [class.active]="
+                star <= newTestimonial.rating
+              "
+              (click)="
+                newTestimonial.rating = star
+              ">
+
+              <i class="bi bi-star-fill"></i>
+
+            </button>
+
+          }
+
+          <span>
+            {{ newTestimonial.rating }} / 5
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Review -->
+
+      <div class="form-group">
+
+        <label>
+          Customer Review
+        </label>
+
+        <textarea
+          class="form-control"
+          rows="5"
+          [(ngModel)]="newTestimonial.review"
+          placeholder="Enter customer review...">
+        </textarea>
+
+      </div>
+
+
+      <!-- Image URL -->
+
+      <div class="form-group">
+
+        <label>
+          Customer Image URL
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="newTestimonial.imageUrl"
+          placeholder="https://...">
+
+      </div>
+
+
+      <!-- Featured -->
+
+      <div class="testimonial-option">
+
+        <div>
+
+          <strong>
+            Featured Testimonial
+          </strong>
+
+          <small>
+            Show this review in your featured section
+          </small>
+
+        </div>
+
+
+        <div class="form-check form-switch">
+
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [(ngModel)]="newTestimonial.featured">
+
+        </div>
+
+      </div>
+
+
+      <!-- Published -->
+
+      <div class="testimonial-option">
+
+        <div>
+
+          <strong>
+            Publish Testimonial
+          </strong>
+
+          <small>
+            Show this review on the public website
+          </small>
+
+        </div>
+
+
+        <div class="form-check form-switch">
+
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [(ngModel)]="newTestimonial.published">
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="modal-footer-custom">
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="closeTestimonialModal()">
+
+        Cancel
+
+      </button>
+
+
+      <button
+        type="button"
+        class="save-btn"
+        (click)="saveTestimonial()">
+
+        <i
+          class="bi"
+          [class.bi-plus-lg]="!isEditMode"
+          [class.bi-check-lg]="isEditMode">
+        </i>
+
+        {{
+          isEditMode
+            ? 'Update Testimonial'
+            : 'Add Testimonial'
+        }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+}

@@ -1,0 +1,759 @@
+<div class="services-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header">
+
+    <div>
+
+      <p class="page-eyebrow">
+        CONTENT MANAGEMENT
+      </p>
+
+      <h1>Services</h1>
+
+      <p class="page-description">
+        Manage your photography packages, pricing and services.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="add-service-btn"
+      (click)="openAddService()">
+
+      <i class="bi bi-plus-lg"></i>
+
+      Add Service
+
+    </button>
+
+  </div>
+
+
+  <!-- ================= STATISTICS ================= -->
+
+  <div class="row g-4 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="service-stat">
+
+        <div class="stat-icon total">
+          <i class="bi bi-grid"></i>
+        </div>
+
+        <div>
+          <span>Total Services</span>
+          <h3>{{ totalServices }}</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="service-stat">
+
+        <div class="stat-icon active">
+          <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+          <span>Active Services</span>
+          <h3>{{ activeServices }}</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="service-stat">
+
+        <div class="stat-icon featured">
+          <i class="bi bi-star-fill"></i>
+        </div>
+
+        <div>
+          <span>Featured</span>
+          <h3>{{ featuredServices }}</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="service-stat">
+
+        <div class="stat-icon inactive">
+          <i class="bi bi-eye-slash"></i>
+        </div>
+
+        <div>
+          <span>Inactive</span>
+          <h3>{{ inactiveServices }}</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= MAIN CARD ================= -->
+
+  <div class="services-card">
+
+
+    <!-- Toolbar -->
+
+    <div class="services-toolbar">
+
+      <div class="toolbar-title">
+
+        <h5>All Services</h5>
+
+        <span>
+          {{ filteredServices.length }} services
+        </span>
+
+      </div>
+
+
+      <div class="filters">
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="Search services...">
+
+        </div>
+
+
+        <!-- Category -->
+
+        <select
+          class="filter-select"
+          [(ngModel)]="selectedCategory">
+
+          <option value="All">
+            All Categories
+          </option>
+
+          @for (category of categories; track category) {
+
+            <option [value]="category">
+              {{ category }}
+            </option>
+
+          }
+
+        </select>
+
+
+        <!-- Status -->
+
+        <select
+          class="filter-select"
+          [(ngModel)]="selectedStatus">
+
+          <option value="All">
+            All Status
+          </option>
+
+          <option value="Active">
+            Active
+          </option>
+
+          <option value="Inactive">
+            Inactive
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= SERVICE GRID ================= -->
+
+    <div class="service-grid">
+
+      @for (service of filteredServices; track service.id) {
+
+        <div
+          class="service-card"
+          [class.inactive-card]="!service.active">
+
+
+          <!-- Image -->
+
+          <div class="service-image">
+
+            <img
+              [src]="service.imageUrl"
+              [alt]="service.name"
+              loading="lazy">
+
+
+            <div class="image-gradient"></div>
+
+
+            <!-- Featured -->
+
+            @if (service.featured) {
+
+              <span class="featured-badge">
+
+                <i class="bi bi-star-fill"></i>
+
+                Featured
+
+              </span>
+
+            }
+
+
+            <!-- Status -->
+
+            <span
+              class="service-status"
+              [class.active]="service.active"
+              [class.inactive]="!service.active">
+
+              <span class="status-dot"></span>
+
+              {{ service.active ? 'Active' : 'Inactive' }}
+
+            </span>
+
+          </div>
+
+
+          <!-- Content -->
+
+          <div class="service-content">
+
+            <div class="service-heading">
+
+              <div>
+
+                <span class="category">
+                  {{ service.category }}
+                </span>
+
+                <h5>
+                  {{ service.name }}
+                </h5>
+
+              </div>
+
+
+              <div class="service-menu">
+
+                <button
+                  type="button"
+                  title="Edit"
+                  (click)="editService(service)">
+
+                  <i class="bi bi-pencil"></i>
+
+                </button>
+
+                <button
+                  type="button"
+                  title="Delete"
+                  class="delete"
+                  (click)="deleteService(service)">
+
+                  <i class="bi bi-trash"></i>
+
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <p class="description">
+              {{ service.description }}
+            </p>
+
+
+            <!-- Details -->
+
+            <div class="service-details">
+
+              <div>
+
+                <i class="bi bi-clock"></i>
+
+                <span>
+                  {{ service.duration }}
+                </span>
+
+              </div>
+
+
+              <div>
+
+                <i class="bi bi-images"></i>
+
+                <span>
+                  {{ service.photos }} Photos
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- Bottom -->
+
+            <div class="service-footer">
+
+              <div class="price">
+
+                <small>
+                  Starting from
+                </small>
+
+                <strong>
+                  ₹{{ formatPrice(service.price) }}
+                </strong>
+
+              </div>
+
+
+              <div class="footer-actions">
+
+                <!-- Featured -->
+
+                <button
+                  type="button"
+                  class="icon-btn"
+                  [class.featured-active]="service.featured"
+                  title="Featured"
+                  (click)="toggleFeatured(service)">
+
+                  <i class="bi bi-star-fill"></i>
+
+                </button>
+
+
+                <!-- Active -->
+
+                <button
+                  type="button"
+                  class="icon-btn"
+                  [class.active]="service.active"
+                  title="Toggle Status"
+                  (click)="toggleActive(service)">
+
+                  <i
+                    class="bi"
+                    [class.bi-eye]="service.active"
+                    [class.bi-eye-slash]="!service.active">
+                  </i>
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+
+      <!-- Empty -->
+
+      @if (filteredServices.length === 0) {
+
+        <div class="empty-services">
+
+          <i class="bi bi-box"></i>
+
+          <h5>
+            No services found
+          </h5>
+
+          <p>
+            Try changing your search or filters.
+          </p>
+
+          <button
+            type="button"
+            (click)="openAddService()">
+
+            <i class="bi bi-plus-lg"></i>
+
+            Add New Service
+
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="services-footer">
+
+      <span>
+        Showing
+        <strong>{{ filteredServices.length }}</strong>
+        services
+      </span>
+
+      <div class="pagination">
+
+        <button disabled>
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <button class="active">
+          1
+        </button>
+
+        <button>
+          2
+        </button>
+
+        <button>
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     ADD / EDIT SERVICE MODAL
+===================================================== -->
+
+@if (showServiceModal) {
+
+  <div
+    class="modal-backdrop-custom"
+    (click)="closeServiceModal()">
+  </div>
+
+
+  <div class="service-modal">
+
+    <!-- Header -->
+
+    <div class="modal-header-custom">
+
+      <div>
+
+        <p>
+          SERVICE MANAGEMENT
+        </p>
+
+        <h4>
+          {{ isEditMode ? 'Edit Service' : 'Add New Service' }}
+        </h4>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="modal-close"
+        (click)="closeServiceModal()">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+
+    <!-- Body -->
+
+    <div class="modal-body-custom">
+
+
+      <!-- Service Name -->
+
+      <div class="form-group">
+
+        <label>
+          Service Name
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="newService.name"
+          placeholder="e.g. Wedding Photography">
+
+      </div>
+
+
+      <!-- Category -->
+
+      <div class="row">
+
+        <div class="col-md-6">
+
+          <div class="form-group">
+
+            <label>
+              Category
+            </label>
+
+            <select
+              class="form-select"
+              [(ngModel)]="newService.category">
+
+              <option value="">
+                Select category
+              </option>
+
+              @for (category of categories; track category) {
+
+                <option [value]="category">
+                  {{ category }}
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- Price -->
+
+        <div class="col-md-6">
+
+          <div class="form-group">
+
+            <label>
+              Starting Price
+            </label>
+
+            <div class="input-group">
+
+              <span class="input-group-text">
+                ₹
+              </span>
+
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="newService.price"
+                placeholder="25000">
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Description -->
+
+      <div class="form-group">
+
+        <label>
+          Description
+        </label>
+
+        <textarea
+          class="form-control"
+          rows="3"
+          [(ngModel)]="newService.description"
+          placeholder="Describe your photography service...">
+        </textarea>
+
+      </div>
+
+
+      <!-- Duration + Photos -->
+
+      <div class="row">
+
+        <div class="col-md-6">
+
+          <div class="form-group">
+
+            <label>
+              Duration
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="newService.duration"
+              placeholder="e.g. 8 Hours">
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <div class="form-group">
+
+            <label>
+              Number of Photos
+            </label>
+
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="newService.photos"
+              placeholder="500">
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Image URL -->
+
+      <div class="form-group">
+
+        <label>
+          Cover Image URL
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="newService.imageUrl"
+          placeholder="https://...">
+
+      </div>
+
+
+      <!-- Options -->
+
+      <div class="service-options">
+
+        <div>
+
+          <strong>
+            Featured Service
+          </strong>
+
+          <small>
+            Highlight this service on your website
+          </small>
+
+        </div>
+
+        <div class="form-check form-switch">
+
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [(ngModel)]="newService.featured">
+
+        </div>
+
+      </div>
+
+
+      <div class="service-options">
+
+        <div>
+
+          <strong>
+            Active Service
+          </strong>
+
+          <small>
+            Show this service on the public website
+          </small>
+
+        </div>
+
+        <div class="form-check form-switch">
+
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [(ngModel)]="newService.active">
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="modal-footer-custom">
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="closeServiceModal()">
+
+        Cancel
+
+      </button>
+
+
+      <button
+        type="button"
+        class="save-btn"
+        (click)="saveService()">
+
+        <i
+          class="bi"
+          [class.bi-plus-lg]="!isEditMode"
+          [class.bi-check-lg]="isEditMode">
+        </i>
+
+        {{ isEditMode ? 'Update Service' : 'Add Service' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+}

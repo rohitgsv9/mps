@@ -1,41 +1,223 @@
-<!-- <div class="container about-section"> 
-    <div class="row"> 
-    <div class="col-md-6"> 
-        <img src="https://shorturl.at/ycphK" alt="About Us Image"> 
-    </div> 
-    <div class="col-md-6 content"> 
-        <h2>About me</h2>
-         <p>I'm a paragraph. Click here to add your own text and edit me. It's easy. Just click "Edit Text" or double click me to add your own content and make changes to the font. Feel free to drag and drop me anywhere you like on your page. I'm a great place for you to tell a story and let your users know a little more about you.</p> 
-         <p>This is a great space to write long text about your company and your services. You can use this space to go into a little more detail about your company.</p> 
-         <p>Talk about your team and what services you provide. Tell your visitors the story of how you came up with the idea for your business and what makes you different from your competitors. Make your company stand out and show your visitors who you are.</p>
-          <a href="#" class="btn btn-primary">BOOK A SESSION</a>
-         </div> 
-        </div> 
+
+
+
+<!-- =====================================================
+     INTRO SECTION
+===================================================== -->
+
+<section
+  class="intro-section"
+  id="our-story">
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+
+      <!-- Images -->
+
+      <div class="col-lg-6">
+
+        <div class="intro-images">
+
+          <div class="main-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552"
+              alt="Wedding photography">
+
+          </div>
+
+
+          <div class="small-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc"
+              alt="Wedding couple">
+
+          </div>
+
+
+          <div class="experience-badge">
+
+            <strong>
+              8+
+            </strong>
+
+            <span>
+              Years of
+              <br>
+              Experience
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Content -->
+
+      <div class="col-lg-6">
+
+        <div class="section-content">
+
+          <p class="section-eyebrow">
+            A LITTLE ABOUT US
+          </p>
+
+          <h2>
+            Behind every
+            <em>photograph</em>
+            is a story.
+          </h2>
+
+          <p class="intro-text">
+
+            We are a team of passionate photographers who believe
+            that photography is more than just clicking a button.
+            It is about preserving the feelings, laughter, tears
+            and beautiful chaos that make your most important
+            moments unforgettable.
+
+          </p>
+
+          <p>
+
+            From intimate weddings to joyful celebrations,
+            we approach every event with patience, creativity
+            and a genuine desire to tell your story exactly
+            the way it happened.
+
+          </p>
+
+
+          <div class="signature">
+
+            <span>
+              Rohit Kumar
+            </span>
+
+            <small>
+              Founder & Lead Photographer
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section class="stats-section">
+
+  <div class="container">
+
+    <div class="stats-grid">
+
+      @for (stat of stats; track stat.label) {
+
+        <div class="stat-item">
+
+          <h3>
+            {{ stat.number }}
+          </h3>
+
+          <span>
+            {{ stat.label }}
+          </span>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SERVICES
+===================================================== -->
+
+<section class="services-section">
+
+  <div class="container">
+
+
+    <div class="section-heading centered">
+
+      <p class="section-eyebrow">
+        WHAT WE DO
+      </p>
+
+      <h2>
+        Stories worth
+        <em>remembering.</em>
+      </h2>
+
+      <p>
+        From your first look to your final dance,
+        we're there to capture every chapter.
+      </p>
+
     </div>
 
 
-    <form #simpleForm="ngForm" (ngSubmit)="postData(simpleForm.value)">
-        <input type="text" ngModel name="user" placeholder="enter name "> <br><br>
-        <input type="text" ngModel name="email" placeholder="enter name "> <br><br>
-        <input type="password" ngModel name="password" placeholder="enter password "> <br><br>
-        <button>Submit</button>
-    </form> -->
+    <div class="row g-4 mt-4">
 
+      @for (service of services; track service.title) {
 
-    <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-6">
-            <img src="assets/images/about.JPG" alt="My Image" class="img-fluid rounded" width="600">
-    
-    
+        <div class="col-lg-4 col-md-6">
+
+          <div class="service-card">
+
+            <div class="service-icon">
+
+              <i
+                class="bi"
+                [class]="service.icon">
+              </i>
+
+            </div>
+
+            <h4>
+              {{ service.title }}
+            </h4>
+
+            <p>
+              {{ service.description }}
+            </p>
+
+            <a href="/services">
+
+              Explore Service
+
+              <i class="bi bi-arrow-right"></i>
+
+            </a>
+
           </div>
-          <div class="col-lg-6">
-            <h1 class="mb-4 ">About Us</h1>
-            <p class="lead ">Hello, I am Kumud', a lifestyle photographer based in new Delhi, India. My passion is to document the fleeting moments of 
-              love to create timeless, beautiful images as memories. I love capturing weddings, elopements and also families. 
-              My style is minimal, natural and understated. Looking forward to capturing your special day for eternity!.</p>
-            <p>Founded in 2018, we have grown rapidly by focusing on customer satisfaction and continuous improvement.</p>
-            <a href="#" class="btn text-white" style="background-color: #8b7d6b;">BOOK A SESSION</a>
-          </div>
+
         </div>
-      </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>

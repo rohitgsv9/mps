@@ -1,0 +1,951 @@
+<div class="gallery-page">
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <div class="page-header">
+
+    <div>
+
+      <p class="page-eyebrow">
+        CONTENT MANAGEMENT
+      </p>
+
+      <h1>
+        Gallery
+      </h1>
+
+      <p class="page-description">
+        Manage your photography portfolio and showcase your best work.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="upload-btn"
+      (click)="openUploadModal()">
+
+      <i class="bi bi-cloud-arrow-up"></i>
+
+      Upload Photos
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       SUCCESS MESSAGE
+  ====================================================== -->
+
+  @if (successMessage) {
+
+    <div class="alert alert-success">
+
+      <i class="bi bi-check-circle"></i>
+
+      {{ successMessage }}
+
+    </div>
+
+  }
+
+
+  <!-- =====================================================
+       ERROR MESSAGE
+  ====================================================== -->
+
+  @if (errorMessage && !showUploadModal) {
+
+    <div class="alert alert-danger">
+
+      <i class="bi bi-exclamation-circle"></i>
+
+      {{ errorMessage }}
+
+    </div>
+
+  }
+
+
+  <!-- =====================================================
+       STATISTICS
+  ====================================================== -->
+
+  <div class="row g-4 mb-4">
+
+    <!-- Total -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="gallery-stat">
+
+        <div class="stat-icon total">
+
+          <i class="bi bi-images"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Total Photos
+          </span>
+
+          <h3>
+            {{ totalImages }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Wedding -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="gallery-stat">
+
+        <div class="stat-icon wedding">
+
+          <i class="bi bi-heart"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Wedding
+          </span>
+
+          <h3>
+            {{ weddingImages }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Pre Wedding -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="gallery-stat">
+
+        <div class="stat-icon pre-wedding">
+
+          <i class="bi bi-camera"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Pre Wedding
+          </span>
+
+          <h3>
+            {{ preWeddingImages }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Featured -->
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="gallery-stat">
+
+        <div class="stat-icon featured">
+
+          <i class="bi bi-star-fill"></i>
+
+        </div>
+
+        <div>
+
+          <span>
+            Featured
+          </span>
+
+          <h3>
+            {{ featuredImages }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       GALLERY CARD
+  ====================================================== -->
+
+  <div class="gallery-card">
+
+
+    <!-- ===================================================
+         TOOLBAR
+    ==================================================== -->
+
+    <div class="gallery-toolbar">
+
+      <div>
+
+        <h5>
+          All Photos
+        </h5>
+
+        <span>
+          {{ filteredImages.length }} photos
+        </span>
+
+      </div>
+
+
+      <div class="filters">
+
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="Search photos...">
+
+        </div>
+
+
+        <!-- Category -->
+
+        <select
+          class="filter-select"
+          [(ngModel)]="selectedCategory">
+
+          <option value="All">
+            All Categories
+          </option>
+
+          @for (
+            category of categories;
+            track category
+          ) {
+
+            <option [value]="category">
+              {{ category }}
+            </option>
+
+          }
+
+        </select>
+
+
+        <!-- Featured -->
+
+        <select
+          class="filter-select"
+          [(ngModel)]="selectedFilter">
+
+          <option value="All">
+            All Photos
+          </option>
+
+          <option value="Featured">
+            Featured
+          </option>
+
+          <option value="Regular">
+            Regular
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         LOADING
+    ==================================================== -->
+
+    @if (isLoading) {
+
+      <div class="text-center py-5">
+
+        <div
+          class="spinner-border"
+          role="status">
+
+        </div>
+
+        <p class="mt-2">
+          Loading gallery...
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- ===================================================
+         IMAGE GRID
+    ==================================================== -->
+
+    @if (!isLoading) {
+
+      <div class="gallery-grid">
+
+
+        @for (
+          image of filteredImages;
+          track image.id
+        ) {
+
+          <div class="gallery-item">
+
+
+            <!-- IMAGE -->
+
+            <div
+              class="image-wrapper"
+              (click)="viewImage(image)">
+
+
+              <img
+                [src]="image.imageUrl"
+                [alt]="image.title"
+                loading="lazy">
+
+
+              <!-- OVERLAY -->
+
+              <div class="image-overlay">
+
+                <button
+                  type="button"
+                  class="preview-btn"
+                  (click)="
+                    $event.stopPropagation();
+                    viewImage(image)
+                  ">
+
+                  <i class="bi bi-eye"></i>
+
+                </button>
+
+              </div>
+
+
+              <!-- FEATURED BADGE -->
+
+              @if (image.featured) {
+
+                <span class="featured-badge">
+
+                  <i class="bi bi-star-fill"></i>
+
+                  Featured
+
+                </span>
+
+              }
+
+            </div>
+
+
+            <!-- IMAGE INFO -->
+
+            <div class="image-info">
+
+              <div>
+
+                <h6>
+                  {{ image.title }}
+                </h6>
+
+                <span>
+                  {{ image.category }}
+                </span>
+
+              </div>
+
+
+              <!-- ACTIONS -->
+
+              <div class="image-actions">
+
+
+                <!-- Featured -->
+
+                <button
+                  type="button"
+                  title="Featured"
+                  [class.active]="image.featured"
+                  (click)="
+                    $event.stopPropagation();
+                    toggleFeatured(image)
+                  ">
+
+                  <i class="bi bi-star-fill"></i>
+
+                </button>
+
+
+                <!-- Edit -->
+
+                <button
+                  type="button"
+                  title="Edit"
+                  (click)="
+                    $event.stopPropagation();
+                    editImage(image)
+                  ">
+
+                  <i class="bi bi-pencil"></i>
+
+                </button>
+
+
+                <!-- Delete -->
+
+                <button
+                  type="button"
+                  title="Delete"
+                  class="delete-btn"
+                  (click)="
+                    $event.stopPropagation();
+                    deleteImage(image)
+                  ">
+
+                  <i class="bi bi-trash"></i>
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+
+        <!-- =================================================
+             EMPTY
+        ================================================== -->
+
+        @if (filteredImages.length === 0) {
+
+          <div class="empty-gallery">
+
+            <i class="bi bi-images"></i>
+
+            <h5>
+              No photos found
+            </h5>
+
+            <p>
+              Try changing your search or category filter.
+            </p>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+
+    <!-- ===================================================
+         FOOTER / PAGINATION
+    ==================================================== -->
+
+    <div class="gallery-footer">
+
+      <span>
+
+        Showing
+
+        <strong>
+          {{ filteredImages.length }}
+        </strong>
+
+        photos
+
+      </span>
+
+
+      <div class="pagination">
+
+
+        <!-- PREVIOUS -->
+
+        <button
+          type="button"
+          [disabled]="
+            !hasPreviousPage ||
+            isLoading
+          "
+          (click)="previousPage()">
+
+          <i class="bi bi-chevron-left"></i>
+
+        </button>
+
+
+        <!-- CURRENT PAGE -->
+
+        <button
+          type="button"
+          class="active">
+
+          {{ currentPage }}
+
+        </button>
+
+
+        <!-- NEXT -->
+
+        <button
+          type="button"
+          [disabled]="
+            !hasNextPage ||
+            isLoading
+          "
+          (click)="nextPage()">
+
+          <i class="bi bi-chevron-right"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ========================================================
+     UPLOAD MODAL
+========================================================= -->
+
+@if (showUploadModal) {
+
+
+  <!-- BACKDROP -->
+
+  <div
+    class="modal-backdrop-custom"
+    (click)="closeUploadModal()">
+  </div>
+
+
+  <!-- MODAL -->
+
+  <div class="upload-modal">
+
+
+    <!-- HEADER -->
+
+    <div class="modal-header-custom">
+
+      <div>
+
+        <p>
+          GALLERY
+        </p>
+
+        <h4>
+          Upload Photos
+        </h4>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="modal-close"
+        (click)="closeUploadModal()">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+
+    <!-- ====================================================
+         BODY
+    ===================================================== -->
+
+    <div class="modal-body-custom">
+
+
+      <!-- ERROR MESSAGE -->
+
+      @if (errorMessage) {
+
+        <div class="alert alert-danger">
+
+          <i class="bi bi-exclamation-circle"></i>
+
+          {{ errorMessage }}
+
+        </div>
+
+      }
+
+
+      <!-- ==================================================
+           UPLOAD AREA
+      =================================================== -->
+
+      <div class="upload-area">
+
+        <i class="bi bi-cloud-arrow-up"></i>
+
+
+        <h5>
+          Drop your photos here
+        </h5>
+
+
+        <p>
+          or click to browse from your computer
+        </p>
+
+
+        <small>
+          JPG, JPEG or PNG · Max 10MB
+        </small>
+
+
+        <!-- FILE INPUT -->
+
+        <input
+          type="file"
+          accept="image/png,image/jpeg"
+          (change)="onFileSelected($event)">
+
+      </div>
+
+
+      <!-- ==================================================
+           IMAGE PREVIEW
+      =================================================== -->
+
+      @if (imagePreview) {
+
+        <div class="mt-3">
+
+          <label>
+            Selected Photo
+          </label>
+
+          <div class="selected-image-preview">
+
+            <img
+              [src]="imagePreview"
+              alt="Selected photo">
+
+          </div>
+
+
+          @if (selectedFile) {
+
+            <small>
+
+              {{ selectedFile.name }}
+
+            </small>
+
+          }
+
+        </div>
+
+      }
+
+
+      <!-- ==================================================
+           CATEGORY
+      =================================================== -->
+
+      <div class="form-group">
+
+        <label>
+          Category
+        </label>
+
+
+        <select
+          class="form-select"
+          [(ngModel)]="uploadCategory">
+
+          <option value="">
+            Select category
+          </option>
+
+
+          @for (
+            category of categories;
+            track category
+          ) {
+
+            <option [value]="category">
+
+              {{ category }}
+
+            </option>
+
+          }
+
+        </select>
+
+      </div>
+
+
+      <!-- ==================================================
+           TITLE
+      =================================================== -->
+
+      <div class="form-group">
+
+        <label>
+          Photo Title
+        </label>
+
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="uploadTitle"
+          placeholder="Enter photo title">
+
+      </div>
+
+
+      <!-- ==================================================
+           FEATURED
+      =================================================== -->
+
+      <div class="featured-option">
+
+        <div>
+
+          <strong>
+            Featured Photo
+          </strong>
+
+          <small>
+            Show this photo in featured section
+          </small>
+
+        </div>
+
+
+        <div class="form-check form-switch">
+
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [(ngModel)]="uploadFeatured">
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ====================================================
+         FOOTER
+    ===================================================== -->
+
+    <div class="modal-footer-custom">
+
+
+      <!-- CANCEL -->
+
+      <button
+        type="button"
+        class="cancel-btn"
+        [disabled]="isUploading"
+        (click)="closeUploadModal()">
+
+        Cancel
+
+      </button>
+
+
+      <!-- UPLOAD -->
+
+      <button
+        type="button"
+        class="save-btn"
+        [disabled]="isUploading"
+        (click)="uploadImage()">
+
+
+        @if (isUploading) {
+
+          <span>
+
+            <span
+              class="spinner-border spinner-border-sm me-1">
+            </span>
+
+            Uploading...
+
+          </span>
+
+        } @else {
+
+          <span>
+
+            <i class="bi bi-cloud-upload"></i>
+
+            Upload Photos
+
+          </span>
+
+        }
+
+      </button>
+
+    </div>
+
+  </div>
+
+}
+
+
+<!-- ========================================================
+     IMAGE PREVIEW
+========================================================= -->
+
+@if (selectedImage) {
+
+  <div
+    class="preview-backdrop"
+    (click)="closeImagePreview()">
+
+
+    <!-- CLOSE -->
+
+    <button
+      type="button"
+      class="preview-close"
+      (click)="
+        closeImagePreview();
+        $event.stopPropagation()
+      ">
+
+      <i class="bi bi-x-lg"></i>
+
+    </button>
+
+
+    <!-- PREVIEW -->
+
+   @if (selectedImage) {
+
+  <div
+    class="preview-backdrop"
+    (click)="closeImagePreview()">
+
+    <!-- CLOSE BUTTON -->
+
+    <button
+      type="button"
+      class="preview-close"
+      (click)="closeImagePreview(); $event.stopPropagation()">
+
+      <i class="bi bi-x-lg"></i>
+
+    </button>
+
+
+    <!-- PREVIEW -->
+
+    <div
+      class="preview-container"
+      (click)="$event.stopPropagation()">
+
+
+      <!-- IMAGE AREA -->
+
+      <div class="preview-image-area">
+
+        <img
+          [src]="selectedImage.imageUrl"
+          [alt]="selectedImage.title">
+
+      </div>
+
+
+      <!-- IMAGE INFO -->
+
+      <div class="preview-info">
+
+        <div>
+
+          <h5>
+            {{ selectedImage.title }}
+          </h5>
+
+          <span>
+            {{ selectedImage.category }}
+          </span>
+
+        </div>
+
+
+        @if (selectedImage.featured) {
+
+          <span class="preview-featured">
+
+            <i class="bi bi-star-fill"></i>
+
+            Featured
+
+          </span>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+  </div>
+
+}

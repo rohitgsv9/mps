@@ -26,7 +26,7 @@
     </div>
 </nav> -->
 
-<section id="home" class="home-section vh-100 d-flex align-items-center justify-content-center" data-aos="slide-down">
+<!-- <section id="home" class="home-section vh-100 d-flex align-items-center justify-content-center" data-aos="slide-down">
   <div class="container h-100 d-flex flex-column justify-content-center align-items-center text-white">
       <h1 class="display-3 fw-bold" data-aos="fade-right">Welcome to Mahima Photography</h1>
       <p class="lead" data-aos="fade-left">Hello, I am Kumud. A Wedding & Lifestyle Photographer..</p>
@@ -51,7 +51,498 @@
 </section>
 
 
-<!-- <button appBackToTop class="back-to-top">⬆ Back to Top</button> -->
+
+<button (click)="scrollToTop()" class="back-to-top">
+  @if (showButton) {⬆ Back to Top}
+  @else {
+    
+  }
+  
+</button> -->
+
+
+
+ <!-- new  -->
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="home-hero">
+
+  <div class="hero-background"></div>
+
+  <div class="hero-overlay"></div>
+
+
+  <div class="container hero-container">
+
+    <div class="hero-content">
+
+      <p class="hero-eyebrow">
+        WEDDING • PORTRAIT • LIFESTYLE
+      </p>
+
+      <h1>
+
+        Your story deserves
+        <br>
+
+        to be <em>remembered.</em>
+
+      </h1>
+
+      <p class="hero-description">
+
+        {{ heroDescription }}
+
+      </p>
+
+
+      <div class="hero-buttons">
+
+        <a
+          routerLink="/gallery"
+          class="hero-primary-btn">
+
+          Explore Our Work
+
+          <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+
+        <a
+          routerLink="/contact"
+          class="hero-secondary-btn">
+
+          Book Your Date
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="hero-bottom">
+
+      <span>
+        SCROLL TO EXPLORE
+      </span>
+
+      <i class="bi bi-arrow-down"></i>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURED GALLERY
+===================================================== -->
+
+<section class="featured-section">
+
+  <div class="container">
+
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="section-eyebrow">
+          SELECTED WORK
+        </p>
+
+        <h2>
+
+          Stories captured
+          <em>beautifully.</em>
+
+        </h2>
+
+      </div>
+
+
+      <a
+        routerLink="/gallery"
+        class="view-all-link">
+
+        View Full Gallery
+
+        <i class="bi bi-arrow-up-right"></i>
+
+      </a>
+
+    </div>
+
+
+    <div class="featured-grid">
+
+      @for (
+        image of featuredGallery;
+        track image.imageUrl;
+        let i = $index
+      ) {
+
+        <a
+          routerLink="/gallery"
+          class="featured-image"
+          [class.large]="i === 0 || i === 5"
+          [class.wide]="i === 3">
+
+          <img
+            [src]="image.imageUrl"
+            [alt]="image.title"
+            loading="lazy">
+
+
+          <div class="featured-overlay">
+
+            <div>
+
+              <span>
+                {{ image.category }}
+              </span>
+
+              <h3>
+                {{ image.title }}
+              </h3>
+
+            </div>
+
+            <i class="bi bi-arrow-up-right"></i>
+
+          </div>
+
+        </a>
+
+      }
+
+    </div>
+
+
+    <div class="mobile-gallery-button">
+
+      <a
+        routerLink="/gallery"
+        class="dark-button">
+
+        View All Photographs
+
+        <i class="bi bi-arrow-right"></i>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHY CHOOSE US
+===================================================== -->
+
+<section class="why-section">
+
+  <div class="container">
+
+
+    <div class="section-heading centered">
+
+      <p class="section-eyebrow">
+        WHY US
+      </p>
+
+      <h2>
+
+        More than just
+        <em>photographers.</em>
+
+      </h2>
+
+    </div>
+
+
+    <div class="why-grid">
+
+      @for (
+        reason of reasons;
+        track reason.title
+      ) {
+
+        <div class="why-card">
+
+          <span class="why-number">
+            0{{ $index + 1 }}
+          </span>
+
+          <div class="why-icon">
+
+            <i
+              class="bi"
+              [class]="reason.icon">
+            </i>
+
+          </div>
+
+          <h3>
+            {{ reason.title }}
+          </h3>
+
+          <p>
+            {{ reason.description }}
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     TESTIMONIALS
+===================================================== -->
+
+<section class="home-testimonials">
+
+  <div class="container">
+
+
+    <div class="section-heading centered">
+
+      <p class="section-eyebrow">
+        KIND WORDS
+      </p>
+
+      <h2>
+
+        Love from our
+        <em>couples.</em>
+
+      </h2>
+
+    </div>
+
+
+    <div class="row g-4 testimonial-row">
+
+      @for (
+        testimonial of testimonials;
+        track testimonial.name
+      ) {
+
+        <div class="col-lg-4">
+
+          <div class="testimonial-card">
+
+
+            <div class="testimonial-top">
+
+              <div class="testimonial-stars">
+
+                @for (
+                  star of [1,2,3,4,5];
+                  track star
+                ) {
+
+                  <i class="bi bi-star-fill"></i>
+
+                }
+
+              </div>
+
+
+              <i class="bi bi-quote testimonial-quote"></i>
+
+            </div>
+
+
+            <p class="testimonial-review">
+
+              "{{ testimonial.review }}"
+
+            </p>
+
+
+            <div class="testimonial-person">
+
+              <img
+                [src]="testimonial.imageUrl"
+                [alt]="testimonial.name">
+
+
+              <div>
+
+                <strong>
+                  {{ testimonial.name }}
+                </strong>
+
+                <span>
+                  {{ testimonial.role }}
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <div class="testimonial-link">
+
+      <a
+        routerLink="/testimonials">
+
+        Read More Stories
+
+        <i class="bi bi-arrow-right"></i>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     INSTAGRAM / SOCIAL
+===================================================== -->
+
+<section class="home-instagram">
+
+  <div class="container">
+
+
+    <div class="instagram-heading">
+
+      <div>
+
+        <p class="section-eyebrow">
+          FOLLOW ALONG
+        </p>
+
+        <h2>
+
+          Life behind
+          <em>the lens.</em>
+
+        </h2>
+
+      </div>
+
+
+      <a
+        href="https://instagram.com/"
+        target="_blank"
+        rel="noopener">
+
+        <i class="bi bi-instagram"></i>
+
+         &#64;mahimaphotography
+
+      </a>
+
+    </div>
+
+
+    <div class="instagram-grid">
+
+      <a
+        href="https://instagram.com/"
+        target="_blank"
+        rel="noopener">
+
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552"
+          alt="Instagram photography">
+
+      </a>
+
+
+      <a
+        href="https://instagram.com/"
+        target="_blank"
+        rel="noopener">
+
+        <img
+          src="https://images.unsplash.com/photo-1507504031003-b417219a0fde"
+          alt="Instagram photography">
+
+      </a>
+
+
+      <a
+        href="https://instagram.com/"
+        target="_blank"
+        rel="noopener">
+
+        <img
+          src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc"
+          alt="Instagram photography">
+
+      </a>
+
+
+      <a
+        href="https://instagram.com/"
+        target="_blank"
+        rel="noopener">
+
+        <img
+          src="https://images.unsplash.com/photo-1519225421980-715cb0215aed"
+          alt="Instagram photography">
+
+      </a>
+
+
+      <a
+        href="https://instagram.com/"
+        target="_blank"
+        rel="noopener">
+
+        <img
+          src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486"
+          alt="Instagram photography">
+
+      </a>
+
+
+      <a
+        href="https://instagram.com/"
+        target="_blank"
+        rel="noopener">
+
+        <img
+          src="https://images.unsplash.com/photo-1606800052052-a08af7148866"
+          alt="Instagram photography">
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
 
 <button (click)="scrollToTop()" class="back-to-top">
   @if (showButton) {⬆ Back to Top}
@@ -60,8 +551,3 @@
   }
   
 </button>
-
-
-    <!-- <a class="navbar-brand" href="#">
-        <img src="assets/images/logo.JPG" alt="Logo" width="100" height="50">
-      </a> -->

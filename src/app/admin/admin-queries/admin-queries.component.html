@@ -1,0 +1,820 @@
+<div class="queries-page">
+
+  <!-- =====================================================
+       PAGE HEADER
+  ====================================================== -->
+
+  <div class="page-header">
+
+    <div>
+
+      <span class="page-label">
+        COMMUNICATION
+      </span>
+
+      <h1>
+        Contact Queries
+      </h1>
+
+      <p>
+        Manage messages and enquiries from your website visitors.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       STATISTICS
+  ====================================================== -->
+
+  <div class="stats-grid">
+
+
+    <!-- TOTAL -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon total-icon">
+        <i class="bi bi-chat-left-text"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <span>
+          Total Queries
+        </span>
+
+        <strong>
+          {{ totalQueries }}
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <!-- NEW -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon new-icon">
+        <i class="bi bi-envelope"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <span>
+          New Queries
+        </span>
+
+        <strong>
+          {{ newQueries }}
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <!-- READ -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon read-icon">
+        <i class="bi bi-envelope-open"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <span>
+          Read
+        </span>
+
+        <strong>
+          {{ readQueries }}
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <!-- REPLIED -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon replied-icon">
+        <i class="bi bi-reply"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <span>
+          Replied
+        </span>
+
+        <strong>
+          {{ repliedQueries }}
+        </strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       MAIN QUERY CARD
+  ====================================================== -->
+
+  <div class="queries-card">
+
+
+    <!-- ===================================================
+         CARD HEADER
+    ==================================================== -->
+
+    <div class="queries-card-header">
+
+
+      <!-- TITLE -->
+
+      <div class="queries-title">
+
+        <h2>
+          All Queries
+        </h2>
+
+        <span class="query-count">
+
+          {{ totalRecords }}
+
+          {{
+            totalRecords === 1
+              ? 'message'
+              : 'messages'
+          }}
+
+        </span>
+
+      </div>
+
+
+      <!-- =================================================
+           SEARCH + FILTER
+      ================================================== -->
+
+      <div class="filters">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="Search name, email or subject..."
+          />
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <select
+          class="status-filter"
+          [(ngModel)]="selectedStatus"
+        >
+
+          <option value="All">
+            All Status
+          </option>
+
+          <option value="New">
+            New
+          </option>
+
+          <option value="Read">
+            Read
+          </option>
+
+          <option value="Replied">
+            Replied
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         LOADING
+    ====================================================== -->
+
+    @if (loading) {
+
+      <div class="loading-state">
+
+        <div class="loading-spinner"></div>
+
+        <p>
+          Loading contact queries...
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- =====================================================
+         ERROR
+    ====================================================== -->
+
+    @if (!loading && errorMessage) {
+
+      <div class="error-state">
+
+        <div class="error-icon">
+
+          <i class="bi bi-exclamation-circle"></i>
+
+        </div>
+
+        <h3>
+          Unable to load queries
+        </h3>
+
+        <p>
+          {{ errorMessage }}
+        </p>
+
+        <button
+          type="button"
+          class="retry-btn"
+          (click)="loadContacts()"
+        >
+
+          <i class="bi bi-arrow-clockwise"></i>
+
+          Try Again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- =====================================================
+         QUERY LIST
+    ====================================================== -->
+
+    @if (!loading && !errorMessage) {
+
+      <div class="queries-list">
+
+
+        @if (filteredQueries.length > 0) {
+
+
+          @for (
+            query of filteredQueries;
+            track query.id
+          ) {
+
+
+            <!-- ==========================================
+                 QUERY ROW
+            =========================================== -->
+
+            <div class="query-row">
+
+
+              <!-- ========================================
+                   CUSTOMER
+              ========================================= -->
+
+              <div class="customer-section">
+
+                <div class="customer-avatar">
+
+                  {{ getInitials(query.name) }}
+
+                </div>
+
+                <div class="customer-info">
+
+                  <h3>
+                    {{ query.name }}
+                  </h3>
+
+                  <span>
+                    {{ query.email }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- ========================================
+                   SUBJECT
+              ========================================= -->
+
+              <div class="subject-section">
+
+                <h3>
+
+                  @if (query.status === 'New') {
+
+                    <span class="new-dot"></span>
+
+                  }
+
+                  {{ query.subject }}
+
+                </h3>
+
+                <p>
+                  {{ query.message }}
+                </p>
+
+              </div>
+
+
+              <!-- ========================================
+                   DATE
+              ========================================= -->
+
+              <div class="date-section">
+
+                <strong>
+                  {{ formatDate(query.createdAt) }}
+                </strong>
+
+                <span>
+                  {{ formatTime(query.createdAt) }}
+                </span>
+
+              </div>
+
+
+              <!-- ========================================
+                   STATUS
+              ========================================= -->
+
+              <div class="status-section">
+
+                <span
+                  class="status-badge"
+                  [ngClass]="{
+                    'status-new':
+                      query.status === 'New',
+
+                    'status-read':
+                      query.status === 'Read',
+
+                    'status-replied':
+                      query.status === 'Replied'
+                  }"
+                >
+
+                  <span class="status-dot"></span>
+
+                  {{ query.status }}
+
+                </span>
+
+              </div>
+
+
+              <!-- ========================================
+                   ACTIONS
+              ========================================= -->
+
+              <div class="actions-section">
+
+
+                <!-- VIEW -->
+
+                <button
+                  type="button"
+                  class="action-btn view-btn"
+                  title="View Query"
+                  (click)="viewQuery(query)"
+                >
+
+                  <i class="bi bi-eye"></i>
+
+                </button>
+
+
+                <!-- REPLY -->
+
+                <button
+                  type="button"
+                  class="action-btn reply-btn"
+                  title="Reply"
+                  (click)="replyToQuery(query)"
+                >
+
+                  <i class="bi bi-reply"></i>
+
+                </button>
+
+
+                <!-- DELETE -->
+
+                <button
+                  type="button"
+                  class="action-btn delete-btn"
+                  title="Delete"
+                  (click)="deleteQuery(query)"
+                >
+
+                  <i class="bi bi-trash3"></i>
+
+                </button>
+
+              </div>
+
+
+            </div>
+
+          }
+
+
+        } @else {
+
+
+          <!-- ==========================================
+               EMPTY
+          =========================================== -->
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+
+              <i class="bi bi-chat-left-text"></i>
+
+            </div>
+
+            <h3>
+              No queries found
+            </h3>
+
+            <p>
+              Try changing your search or status filter.
+            </p>
+
+          </div>
+
+        }
+
+
+      </div>
+
+    }
+
+
+    <!-- =====================================================
+         FOOTER / PAGINATION
+    ====================================================== -->
+
+    @if (
+      !loading &&
+      !errorMessage &&
+      totalRecords > 0
+    ) {
+
+      <div class="queries-footer">
+
+
+        <!-- ==============================================
+             SHOWING TEXT
+        =============================================== -->
+
+        <div class="showing-text">
+
+          Showing
+
+          <strong>
+            {{ filteredQueries.length }}
+          </strong>
+
+          of
+
+          <strong>
+            {{ totalRecords }}
+          </strong>
+
+          queries
+
+          <span class="page-info">
+
+            · Page
+
+            <strong>
+              {{ currentPage }}
+            </strong>
+
+            of
+
+            <strong>
+              {{ totalPages }}
+            </strong>
+
+          </span>
+
+        </div>
+
+
+        <!-- ==============================================
+             PAGINATION
+        =============================================== -->
+
+        <div class="pagination">
+
+
+          <!-- FIRST PAGE -->
+
+          <button
+            type="button"
+            class="page-btn arrow-btn"
+            [disabled]="
+              currentPage === 1 ||
+              loading
+            "
+            title="First Page"
+            (click)="firstPage()"
+          >
+
+            <i class="bi bi-chevron-double-left"></i>
+
+          </button>
+
+
+          <!-- PREVIOUS -->
+
+          <button
+            type="button"
+            class="page-btn arrow-btn"
+            [disabled]="
+              !hasPreviousPage ||
+              loading
+            "
+            title="Previous Page"
+            (click)="previousPage()"
+          >
+
+            <i class="bi bi-chevron-left"></i>
+
+          </button>
+
+
+          <!-- PAGE NUMBERS -->
+
+          @for (
+            page of pageNumbers;
+            track page
+          ) {
+
+            <button
+              type="button"
+              class="page-btn"
+              [class.active]="
+                page === currentPage
+              "
+              [disabled]="loading"
+              (click)="goToPage(page)"
+            >
+
+              {{ page }}
+
+            </button>
+
+          }
+
+
+          <!-- NEXT -->
+
+          <button
+            type="button"
+            class="page-btn arrow-btn"
+            [disabled]="
+              !hasNextPage ||
+              loading
+            "
+            title="Next Page"
+            (click)="nextPage()"
+          >
+
+            <i class="bi bi-chevron-right"></i>
+
+          </button>
+
+
+          <!-- LAST -->
+
+          <button
+            type="button"
+            class="page-btn arrow-btn"
+            [disabled]="
+              currentPage === totalPages ||
+              loading
+            "
+            title="Last Page"
+            (click)="lastPage()"
+          >
+
+            <i class="bi bi-chevron-double-right"></i>
+
+          </button>
+
+
+        </div>
+
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+
+<!-- =======================================================
+     VIEW QUERY MODAL
+======================================================== -->
+
+@if (selectedQuery) {
+
+
+  <div
+    class="modal-overlay"
+    (click)="closeQuery()"
+  >
+
+
+    <div
+      class="query-modal"
+      (click)="$event.stopPropagation()"
+    >
+
+
+      <!-- =================================================
+           MODAL HEADER
+      ================================================== -->
+
+      <div class="modal-header">
+
+        <div>
+
+          <span class="modal-label">
+            CONTACT QUERY
+          </span>
+
+          <h2>
+            {{ selectedQuery.subject }}
+          </h2>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="closeQuery()"
+        >
+
+          <i class="bi bi-x-lg"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- =================================================
+           CUSTOMER
+      ================================================== -->
+
+      <div class="modal-customer">
+
+        <div class="customer-avatar large">
+
+          {{ getInitials(selectedQuery.name) }}
+
+        </div>
+
+        <div>
+
+          <h3>
+            {{ selectedQuery.name }}
+          </h3>
+
+          <p>
+            {{ selectedQuery.email }}
+          </p>
+
+          <span class="modal-phone">
+
+            <i class="bi bi-telephone"></i>
+
+            {{ selectedQuery.phone }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           MESSAGE
+      ================================================== -->
+
+      <div class="modal-message">
+
+        <label>
+          Message
+        </label>
+
+        <p>
+          {{ selectedQuery.message }}
+        </p>
+
+      </div>
+
+
+      <!-- =================================================
+           DATE
+      ================================================== -->
+
+      <div class="modal-date">
+
+        <span>
+
+          <i class="bi bi-calendar3"></i>
+
+          {{ formatDate(selectedQuery.createdAt) }}
+
+        </span>
+
+        <span>
+
+          <i class="bi bi-clock"></i>
+
+          {{ formatTime(selectedQuery.createdAt) }}
+
+        </span>
+
+      </div>
+
+
+      <!-- =================================================
+           MODAL ACTIONS
+      ================================================== -->
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="modal-btn secondary"
+          (click)="closeQuery()"
+        >
+
+          Close
+
+        </button>
+
+
+        <button
+          type="button"
+          class="modal-btn primary"
+          (click)="replyToQuery(selectedQuery)"
+        >
+
+          <i class="bi bi-reply"></i>
+
+          Reply
+
+        </button>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+}

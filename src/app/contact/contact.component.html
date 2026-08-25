@@ -9,27 +9,52 @@
         <p>Address: Meethapur, Badarpur new Delhi - 110044</p>
         <p> <b>Phone:</b>  +91 9990111367 <b>Email:</b>  info at mysite.com</p>
         <!-- <p>Email: info at mysite.com</p> -->
-        <form [formGroup]="contactForm" (ngSubmit)="submitContactForm()">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
           <div class="mb-3">
             <label for="fullname" class="form-label">Full Name</label>
             <input type="text" formControlName="fullname" name="fullname" class="form-control" id="fullname" placeholder="name....">
-            
+                      @if (contactForm.controls.fullname.touched &&
+                contactForm.controls.fullname.hasError('required')) {
+              <div class="text-danger">
+                name is required.
+              </div>
+            }
           </div>
           <div class="mb-3">
             <label for="email" class="form-label">Email</label>
             <input type="email" formControlName="email" name="email" class="form-control" id="email" placeholder="name@example.com">
+                        @if (contactForm.controls.email.touched &&
+                  contactForm.controls.email.hasError('required')) {
+                <div class="text-danger">
+                  Email is required.
+                </div>
+              }
+
+              @if (contactForm.controls.email.touched &&
+                  contactForm.controls.email.hasError('email')) {
+                <div class="text-danger">
+                  Please enter a valid email address.
+                </div>
+              }
           </div>
           <div class="mb-3">
             <label for="subject" class="form-label">Subject</label>
             <input type="text" class="form-control" name="subject" id="subject" formControlName="subject" placeholder="Subject">
+          @if (contactForm.controls.subject.touched &&
+                  contactForm.controls.subject.hasError('required')) {
+                <div class="text-danger">
+                  subject is required.
+                </div>
+              }
+
           </div>
           <div class="mb-3">
             <label for="message" class="form-label">Message</label>
             <textarea class="form-control" formControlName="message" name="message" id="message" rows="3" placeholder="Your message..."></textarea>
           </div>
           <div class="form-check mb-3">
-            <input class="form-check-input" type="checkbox" formControlName="IsSubscribed" name="IsSubscribed" id="IsSubscribed">
-            <label class="form-check-label" for="IsSubscribed">
+            <input class="form-check-input" type="checkbox" formControlName="isSubscribed" name="isSubscribed" id="isSubscribed">
+            <label class="form-check-label" for="isSubscribed">
               Yes, subscribe me to your newsletter.
             </label>
           </div>
